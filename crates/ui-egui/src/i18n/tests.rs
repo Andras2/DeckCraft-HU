@@ -121,7 +121,7 @@ fn app_language_reports_and_changes_the_setting() {
     let v = app.run("app.language", json!({})).unwrap();
     assert_eq!((v["language"].as_str(), v["current"].as_str()), (Some(AUTO), Some("en")));
     let codes: Vec<&str> = v["available"].as_array().unwrap().iter().filter_map(|l| l["code"].as_str()).collect();
-    assert_eq!(codes, ["en", "de"]);
+    assert_eq!(codes, ["en", "de", "hu"]);
     let v = app.run("app.language", json!({"language": "DE"})).unwrap();
     assert_eq!((v["language"].as_str(), v["current"].as_str()), (Some("de"), Some("de")));
     assert_eq!(app.ui.language, "de");
@@ -184,7 +184,7 @@ fn preferences_cancel_restores_the_language() {
 /// The catalogs `build.rs` embedded parse without a problem. `build.rs` embeds every locale
 /// craft-i18n has a DeckCraft catalog for; one [`LANGUAGES`] doesn't list (yet) is embedded but
 /// not offered, so a new catalog there never fails a pin bump here.
-/// Skipped in a build without craft-i18n (`CRAFT_I18N_DIR`), which is English only.
+/// The Hungarian catalog is bundled even without an external craft-i18n checkout.
 #[test]
 fn embedded_catalogs_parse_cleanly() {
     if CRAFT_I18N.is_empty() {
@@ -205,6 +205,18 @@ fn embedded_catalogs_parse_cleanly() {
             assert!(Lang::all().all(|l| l.code() != *code), "{code} is not in the language list");
         }
     }
+}
+
+#[test]
+fn hungarian_catalog_is_embedded_and_selectable() {
+    let hu = Lang::from_code("hu").expect("bundled Hungarian catalog");
+    assert_eq!(hu.name(), "Magyar");
+    assert_eq!(normalize_pref("HU"), Some("hu"));
+    assert_eq!(lang_from_tag("hu-HU"), Some(hu));
+    assert_eq!(tr(hu, "Home"), "Kezdőlap");
+    assert_eq!(tr(hu, "Insert"), "Beszúrás");
+    assert_eq!(tr(hu, "Search commands"), "Parancsok keresése");
+    assert_eq!(tr(Lang::EN, "Insert"), "Insert");
 }
 
 /// Buttons that set their own accessible name (Insert › Date & Time, Design › Colors) keep the
@@ -238,4 +250,27 @@ fn a_long_field_label_is_not_clipped() {
     assert!(label.width() > 125.0 || label.height() > 25.0, "the label shows its whole text, wider or on two lines: {label:?}");
     let field = h.get_by_role_and_label(Role::TextInput, text).rect();
     assert!(field.width() > 150.0, "the field keeps its width: {field:?}");
+}
+
+#[test]
+fn hungarian_gallery_catalog_coverage() {
+    let hu = Lang::from_code("hu").expect("Hungarian catalog must be embedded");
+    for category in deckcraft_geom::preset::Category::ALL {
+        assert!(has(hu, category.label()), "Missing shape category: {}", category.label());
+    }
+    for preset in deckcraft_geom::preset::CATALOG {
+        assert!(has(hu, preset.label), "Missing shape label: {}", preset.label);
+    }
+    for (_, label) in deckcraft_engine::tools::FREEFORM_TOOLS {
+        assert!(has(hu, label), "Missing drawing tool: {label}");
+    }
+    for icon in deckcraft_engine::icons::icons() {
+        assert!(has(hu, icon.category), "Missing icon category: {}", icon.category);
+        assert!(has(hu, icon.label), "Missing icon label: {}", icon.label);
+    }
+    for slot in deckcraft_color::SchemeSlot::THEME {
+        assert!(has(hu, slot.label()), "Missing theme color: {}", slot.label());
+    }
+    assert_eq!(tr(hu, "Title Slide"), "Címdia");
+    assert_eq!(tr(hu, "Width (cm):"), "Szélesség (cm):");
 }

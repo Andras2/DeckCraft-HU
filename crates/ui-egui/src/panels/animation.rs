@@ -140,7 +140,7 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
                 let axis = RangeSlider::new(Bind::given((Mixed::Same(0.0), Mixed::Same(f64::from(seconds)))), range.clone())
                     .form(RangeSliderForm::Axis)
                     .marks_labelled((0..=seconds).step_by(every as usize).map(|s| (f64::from(s), format!("{s}s"))))
-                    .label("Seconds");
+                    .label(tl!("Seconds"));
                 return row.node(false).cell_field(TIMING, axis, |_| {});
             }
             let a = &anims[i];
@@ -159,7 +159,7 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
                     .min_span(f64::from(animtimeline::MIN_DURATION_MS) / 1000.0)
                     .series(series)
                     .readout(format!("Start: {:.2}s, End: {:.2}s", b.start, b.start + b.span))
-                    .label(format!("Timing bar {}", i + 1));
+                    .label(crate::i18n::fmt(tl!("Timing bar {n}"), &[("n", &(i + 1).to_string())]));
                 let commits = &commits;
                 row = row.cell_field(TIMING, slider, move |out| {
                     if let Some((Mixed::Same(start), Mixed::Same(end))) = out.events.committed() {
@@ -168,7 +168,7 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
                 });
             }
             if a.repeat == u32::MAX {
-                row = row.cell_field(REPEAT, DisplayIcon::new(IconSpec::svg(Icon::Loop.id())).label("Repeat"), |_| {});
+                row = row.cell_field(REPEAT, DisplayIcon::new(IconSpec::svg(Icon::Loop.id())).label(tl!("Repeat")), |_| {});
             }
             row
         });
@@ -206,7 +206,7 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
         Menu::context("Animation", &out.response).show(ui, |ui, _| {
             for (label, start) in [("Start On Click", "onClick"), ("Start With Previous", "withPrevious"), ("Start After Previous", "afterPrevious")]
             {
-                if MenuItem::new(label).show(ui).ran {
+                if MenuItem::new(tl!(label)).show(ui).ran {
                     run(app, "animation.timing", json!({"index": i, "start": start}));
                 }
             }

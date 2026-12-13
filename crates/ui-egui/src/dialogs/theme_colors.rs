@@ -44,7 +44,7 @@ pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> Host
                     for pair in SLOT_ROWS {
                         for slot in pair {
                             Row::new().id_salt(slot.xml_name()).show(ui, |ui, _| {
-                                let label = slot.label();
+                                let label = tl!(slot.label());
                                 let rgb = deckcraft_color::Rgba::from_hex(fields.text(slot.xml_name()).unwrap_or("000000"))
                                     .unwrap_or(deckcraft_color::Rgba::BLACK);
                                 let mut rgba = Rgba([rgb.r, rgb.g, rgb.b, 255]);
@@ -82,12 +82,12 @@ pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> Host
 pub(crate) fn finish(app: &mut SlideApp, result: &ParamResult, _host: &mut DialogHost) -> Result<(), String> {
     let name = result.fields.text("schemeName").unwrap_or_default().trim();
     if name.is_empty() {
-        return Err("Enter a scheme name.".into());
+        return Err(tl!("Enter a scheme name.").into());
     }
     let mut colors = serde_json::Map::new();
     for slot in SchemeSlot::THEME {
         let raw = result.fields.text(slot.xml_name()).unwrap_or_default();
-        let rgb = deckcraft_color::Rgba::from_hex(raw).ok_or_else(|| "Not a hex color".to_string())?;
+        let rgb = deckcraft_color::Rgba::from_hex(raw).ok_or_else(|| tl!("Not a hex color").to_string())?;
         colors.insert(slot.xml_name().into(), json!(hex(rgb)));
     }
     app.run("design.colors", json!({"name": name, "colors": colors})).map(|_| ())

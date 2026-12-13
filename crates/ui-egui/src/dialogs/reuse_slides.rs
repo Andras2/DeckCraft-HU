@@ -110,7 +110,7 @@ pub(crate) fn open(_app: &crate::SlideApp, ctx: &egui::Context, params: &Value) 
                     }
                 });
                 let env = Env::of(ui);
-                let untitled = env.words.get(Word::plain("(no title)"));
+                let untitled = env.words.get(Word::plain(tl!("(no title)")));
                 let rows: Vec<_> = slides
                     .iter()
                     .map(|(index, title)| (*index, format!("{}  {}", index + 1, if title.is_empty() { untitled.as_ref() } else { title.as_str() })))

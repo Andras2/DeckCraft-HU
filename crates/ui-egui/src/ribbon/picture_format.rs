@@ -56,7 +56,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 }
                 for value in [-0.4, -0.2, 0.0, 0.2, 0.4] {
                     if MenuItem::command(CommandRef::with_params("picture.adjust", json!({(key): value})))
-                        .label(format!("{label} {:+}%", (value * 100.0) as i32))
+                        .label(format!("{} {:+}%", tl!(label), (value * 100.0) as i32))
                         .show(ui)
                         .ran
                     {
@@ -74,7 +74,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Menu::new(tl!("Color")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             for saturation in [0.0, 0.33, 0.66, 1.0, 1.5, 2.0, 3.0] {
                 if MenuItem::command(CommandRef::with_params("picture.adjust", json!({"saturation": saturation})))
-                    .label(format!("Saturation {}%", (saturation * 100.0) as i32))
+                    .label(crate::i18n::fmt(tl!("Saturation {n}%"), &[("n", &((saturation * 100.0) as i32).to_string())]))
                     .show(ui)
                     .ran
                 {
@@ -157,7 +157,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let items: Vec<_> = styles
             .iter()
             .zip(&paints)
-            .map(|((id, label), paint)| GalleryItem { key: id.clone(), label: label.clone().into(), face: GalleryFace::Paint(paint) })
+            .map(|((id, label), paint)| GalleryItem { key: id.clone(), label: tl!(label).to_owned().into(), face: GalleryFace::Paint(paint) })
             .collect();
         let mut more_pick = None;
         let mut body = |ui: &mut Ui, cx: &mut BodyCx<'_>| {
@@ -244,7 +244,7 @@ pub(super) fn style_grid(
         let label = styles.iter().find(|(key, _)| key == id).map(|(_, label)| label.clone()).unwrap_or_default();
         let id = id.clone();
         let paint = &paint;
-        Tile::new(label).thumb(aspect, move |cx, rect| paint(cx, rect, &id))
+        Tile::new(tl!(&label).to_owned()).thumb(aspect, move |cx, rect| paint(cx, rect, &id))
     });
     let mut picked = None;
     for event in out.response.events {

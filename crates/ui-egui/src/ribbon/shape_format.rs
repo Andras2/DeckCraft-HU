@@ -124,7 +124,7 @@ pub(crate) fn shape_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
         Menu::new(tl!("Merge Shapes")).opened_by(&response.response, Trigger::Click).show(ui, |ui, _| {
             for (op, label) in deckcraft_engine::cmd::merge::OPS {
-                MenuItem::command(CommandRef::with_params("shape.merge", json!({"op": op}))).label(label).show(ui);
+                MenuItem::command(CommandRef::with_params("shape.merge", json!({"op": op}))).label(tl!(label)).show(ui);
             }
         });
     });
@@ -266,7 +266,7 @@ fn warp_grid(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>, label: &str, 
     let output = grid.show_items(ui, &source, &mut |id, _| {
         let name = presets.iter().find(|(key, _)| key == id).map_or(*id, |(_, name)| *name);
         let preset = (*id != "none").then_some(*id);
-        Tile::new(name).thumb(ThumbAspect::new(34, 28), move |cx, rect| {
+        Tile::new(tl!(name)).thumb(ThumbAspect::new(34, 28), move |cx, rect| {
             paint_warp_icon(&cx.painter, rect.shrink(4.0), preset, cx.ink());
         })
     });

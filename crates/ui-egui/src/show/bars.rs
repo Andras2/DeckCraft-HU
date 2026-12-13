@@ -48,7 +48,7 @@ pub(crate) fn show(ui: &mut Ui, show: &Show, doc: &Presentation, room: Rect, now
     } else if !show.grid && (show.pointer_awake(now) || show.zoom_arm) {
         let rect = Rect::from_min_size(pos2(room.min.x + 16.0, room.max.y - 50.0), vec2((room.width() - 32.0).clamp(32.0, 520.0), STRIP_HEIGHT));
         let mut child = ui.new_child(UiBuilder::new().id_salt("show.floating.bar").max_rect(rect));
-        Bar::new(Word::plain("Slide show controls"), BarKind::Tool).over_picture().background_press(BarBackgroundPress::Absorb).show(
+        Bar::new(Word::plain(tl!("Slide show controls")), BarKind::Tool).over_picture().background_press(BarBackgroundPress::Absorb).show(
             &mut child,
             |ui, _| {
                 IconButton::command(IconId::new("chevron_left"), ShowCommands::Previous).show(ui);

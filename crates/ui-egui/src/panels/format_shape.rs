@@ -72,7 +72,7 @@ fn format_tabs(app: &mut SlideApp, ui: &mut Ui, sh: &Shape) {
     if matches!(sh.kind, ShapeKind::Picture { .. }) {
         entries.push(Entry::new("picture".to_owned(), Word::plain(tl!("Picture"))).icon(IconSpec::svg(Icon::Picture.id())));
     }
-    Segmented::new(Word::plain("Format options"), Bind::bound(&mut app.ui.format_tab), &entries).show(ui);
+    Segmented::new(Word::plain(tl!("Format options")), Bind::bound(&mut app.ui.format_tab), &entries).show(ui);
 }
 
 /// A group keeps no slide background fill of its own. It shows Slide background fill when every
@@ -572,7 +572,7 @@ fn picture_tab(app: &mut SlideApp, ui: &mut Ui, sh: &Shape) {
     let ShapeKind::Picture { fill } = &sh.kind else { return };
     // One label column for the four sliders, so their tracks line up.
     let mut adjusts = Vec::new();
-    FieldGroup::new(Word::plain("Picture Corrections")).show(ui, |ui, _| {
+    FieldGroup::new(Word::plain(tl!("Picture Corrections"))).show(ui, |ui, _| {
         for (label, key, value, range) in [
             ("Brightness", "brightness", fill.adjust.brightness * 100.0, -100.0..=100.0),
             ("Contrast", "contrast", fill.adjust.contrast * 100.0, -100.0..=100.0),

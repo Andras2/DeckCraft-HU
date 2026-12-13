@@ -8,7 +8,7 @@
 //! The catalogs live in [storytold/craft-i18n](https://github.com/storytold/craft-i18n)
 //! (`locales/<locale>/common.tsv` and `deckcraft.tsv`), not in this repository. `build.rs` embeds
 //! them from `CRAFT_I18N_DIR` (CI and releases check out the SHA in `craft-i18n.rev`); without it
-//! the build is English only. Lookup, fallback (`de-at` → `de` → English, app rows over shared
+//! the build offers English and the bundled Hungarian catalog. Lookup, fallback (`de-at` → `de` → English, app rows over shared
 //! ones), plurals, language names and locale matching are the `craft-i18n` crate's (craft-libs).
 //!
 //! The `language` setting is `auto` by default: the UI follows the operating system's language
@@ -70,7 +70,7 @@ pub const AUTO: &str = "auto";
 /// and the craft-i18n locale), when their catalogs are embedded. English first: it is the source
 /// language and the fallback. German (`de`) is neutral across Germany, Austria and Switzerland:
 /// `de-DE`, `de-AT`, `de_CH.UTF-8` … resolve to it.
-pub static LANGUAGES: [&str; 2] = ["en", "de"];
+pub static LANGUAGES: [&str; 3] = ["en", "de", "hu"];
 
 /// A language the UI can be shown in: English, or an offered language whose catalogs are embedded.
 #[derive(Clone, Copy)]
@@ -127,7 +127,7 @@ impl Lang {
     }
 
     /// Every language the interface can be shown in: [`LANGUAGES`] in order, those with embedded
-    /// catalogs (English only in a build without craft-i18n).
+    /// catalogs (English and Hungarian in a build without an external craft-i18n checkout).
     pub fn all() -> impl Iterator<Item = Lang> {
         LANGUAGES.iter().filter_map(|l| Lang::from_code(l))
     }

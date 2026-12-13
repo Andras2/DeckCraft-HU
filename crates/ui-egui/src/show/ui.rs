@@ -170,7 +170,7 @@ fn canvas_pass(app: &mut SlideApp, ui: &mut Ui, bcx: &mut BodyCx<'_>, show: &mut
                     // the end screen has no slide, so it is black throughout.
                     let page = [PageFrame::new(DocRect::from_origin_size((0.0, 0.0), p.zoom.size))];
                     let pages: &[PageFrame] = if show.ended { &[] } else { &page };
-                    Pasteboard::new(Word::plain("Slide show pasteboard"), pages).border(PageBorder::None).show_at(ui, body.rect);
+                    Pasteboard::new(Word::plain(tl!("Slide show pasteboard")), pages).border(PageBorder::None).show_at(ui, body.rect);
                     let given = show.view.zoom;
                     show.view = pass.view.unwrap_or_else(|| space.target());
                     // The canvas zooms only with Ctrl or Cmd + wheel here; that zoom takes over an armed zoom click.
@@ -460,7 +460,7 @@ fn media_bar(
     let position = status.as_ref().map_or(clip.trim_start_ms as f64 / 1000.0, |s| s.position);
     let duration = status.as_ref().map(|s| s.duration).filter(|d| *d > 0.0).unwrap_or(clip.duration_ms as f64 / 1000.0);
     let playing = status.as_ref().is_some_and(|s| matches!(s.state, deckcraft_media::PlayState::Playing | deckcraft_media::PlayState::Loading));
-    let mut controls = MediaControls::new(Word::plain("Media controls"), position, duration)
+    let mut controls = MediaControls::new(Word::plain(tl!("Media controls")), position, duration)
         .over_picture()
         .playing(playing)
         .trim((clip.trim_start_ms as f64 / 1000.0, (duration - clip.trim_end_ms as f64 / 1000.0).max(0.0)))

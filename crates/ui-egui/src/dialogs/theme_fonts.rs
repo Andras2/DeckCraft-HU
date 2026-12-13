@@ -58,8 +58,8 @@ pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> Host
         .ok_label(tl!("Save").into())
         .footer_note(tl!("Heading and body fonts for this presentation."))
         .below(|ui, fields| {
-            Text::new(format!("Heading sample  {}", fields.text("major").unwrap_or_default())).role(TypeRole::Heading).show(ui);
-            Text::new(format!("Body sample  {}", fields.text("minor").unwrap_or_default())).role(TypeRole::Body).show(ui);
+            Text::new(crate::i18n::fmt(tl!("Heading sample  {font}"), &[("font", fields.text("major").unwrap_or_default())])).role(TypeRole::Heading).show(ui);
+            Text::new(crate::i18n::fmt(tl!("Body sample  {font}"), &[("font", fields.text("minor").unwrap_or_default())])).role(TypeRole::Body).show(ui);
         })
         .values(Bind::bound(fields))
     })
@@ -69,7 +69,7 @@ pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> Host
 pub(crate) fn finish(app: &mut SlideApp, result: &ParamResult, _host: &mut DialogHost) -> Result<(), String> {
     let required = |key, reason: &str| {
         let value = result.fields.text(key).unwrap_or_default().trim();
-        if value.is_empty() { Err(reason.to_owned()) } else { Ok(value) }
+        if value.is_empty() { Err(tl!(reason).to_owned()) } else { Ok(value) }
     };
     let name = required("schemeName", "Enter a scheme name.")?;
     let major = required("major", "Choose a heading font.")?;

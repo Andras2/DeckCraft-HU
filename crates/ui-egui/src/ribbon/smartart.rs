@@ -114,7 +114,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             if matches!(key, "range23" | "accent1" | "accent1Grad") {
                 entries.push(Entry::separator());
             }
-            entries.push(Entry::new(key, label).checked(colors == key || (colors.is_empty() && key == "colorful")));
+            entries.push(Entry::new(key, tl!(label)).checked(colors == key || (colors.is_empty() && key == "colorful")));
         }
         if let Some(colors) = Menu::new(tl!("Change Colors")).values().opened_by(&opener.response, Trigger::Click).pick(ui, &entries).picked {
             let _ = app.run("smartArt.colors", json!({"id": gid, "colors": colors}));
@@ -130,7 +130,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 entries.push(Entry::separator());
                 entries.push(Entry::heading(tl!("3-D")));
             }
-            entries.push(Entry::new(key, label).checked(style == key || (style.is_empty() && key == "flat")));
+            entries.push(Entry::new(key, tl!(label)).checked(style == key || (style.is_empty() && key == "flat")));
         }
         if let Some(style) = Menu::new(tl!("Diagram Styles")).values().opened_by(&opener.response, Trigger::Click).pick(ui, &entries).picked {
             let _ = app.run("smartArt.style", json!({"id": gid, "style": style}));

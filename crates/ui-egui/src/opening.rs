@@ -142,7 +142,7 @@ impl SlideApp {
             .message(format!("Opening {name}…"))
             .cancel(tl!("Cancel"))
             .show(ui, |ui, _| {
-                Text::new(format!("Reading the file: {secs:.0} s")).shade(Shade::Muted).show(ui);
+                Text::new(crate::i18n::fmt(tl!("Reading the file: {seconds} s"), &[("seconds", &format!("{secs:.0}") )])).shade(Shade::Muted).show(ui);
             });
         // BlockingOverlay::cancel emits Requested for its button and Escape for the key.
         if shown.output.closed.is_some() {

@@ -74,12 +74,12 @@ pub(super) fn thesaurus(app: &mut SlideApp, ui: &mut Ui) {
         .collect();
     let source = ThesaurusRows { senses: &senses, rows };
     const WORD: ColumnKey = ColumnKey::new("word");
-    let out = List::<ThesaurusRow>::new(Word::plain("Synonyms"))
+    let out = List::<ThesaurusRow>::new(Word::plain(tl!("Synonyms")))
         .select(SelectMode::None)
         .activate(ActivateOn::Click)
         .natural_height(true)
         .sizing(Sizing::Fill)
-        .columns(vec![ColumnSpec::new(WORD, Word::plain("Word"), ColumnWidth::fill(1.0))])
+        .columns(vec![ColumnSpec::new(WORD, Word::plain(tl!("Word")), ColumnWidth::fill(1.0))])
         .header(false)
         .show_items(ui, &source, &mut |key, _| match *key {
             ThesaurusRow::Head(sense) => ListRow::new(senses[sense].word.clone()).section_heading().space_above(sense > 0),

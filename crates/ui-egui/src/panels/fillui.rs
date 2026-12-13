@@ -231,7 +231,7 @@ pub(crate) fn gradient_editor(app: &mut crate::SlideApp, ui: &mut Ui, label: &st
         GradientShape::Path { path, .. } if path == "shape" => "Path",
         GradientShape::Path { .. } => "Radial",
     };
-    let types: Vec<_> = ["Linear", "Radial", "Rectangular", "Path"].into_iter().map(|k| Entry::new(k, Word::plain(k))).collect();
+    let types: Vec<_> = ["Linear", "Radial", "Rectangular", "Path"].into_iter().map(|k| Entry::new(k, Word::plain(tl!(k)))).collect();
     let mut type_field = Field::new(Word::plain(tl!("Type")))
         .show(ui, |ui, _| Select::new(Word::plain(tl!("Type")), Bind::given(kind), &types).show(ui).events.committed().copied());
     if let Some(k) = type_field.settle(|_, value| value.take()).flatten().filter(|k| *k != kind) {
@@ -270,7 +270,7 @@ pub(crate) fn gradient_editor(app: &mut crate::SlideApp, ui: &mut Ui, label: &st
             }
         }
         GradientShape::Path { path, focus } => {
-            let names: Vec<_> = DIRECTIONS_PATH.iter().map(|(name, _)| Label::from(Word::plain(name))).collect();
+            let names: Vec<_> = DIRECTIONS_PATH.iter().map(|(name, _)| Label::from(Word::plain(tl!(name)))).collect();
             let selected = DIRECTIONS_PATH.iter().position(|(_, f)| focus.iter().zip(f).all(|(a, b)| (a - b).abs() < 1e-3));
             if let Some(i) = directions(ui, &PATH_ICONS, &names, selected) {
                 out = Some(Gradient { shape: GradientShape::Path { path: path.clone(), focus: DIRECTIONS_PATH[i].1 }, ..g.clone() });
@@ -447,7 +447,7 @@ pub(crate) fn pattern_editor(app: &mut crate::SlideApp, ui: &mut Ui, p: &Pattern
     let sc = &scheme;
     let mut out: Option<PatternFill> = None;
     let (fg, bg) = (c32(&pt.fg, sc), c32(&pt.bg, sc));
-    let presets: Vec<_> = pattern_gallery().map(|name| (name.to_owned(), Word::plain(pattern_label(name)).into())).collect();
+    let presets: Vec<_> = pattern_gallery().map(|name| (name.to_owned(), Word::plain(tl!(pattern_label(name))).into())).collect();
     let mut grid = Field::new(Word::plain(tl!("Pattern"))).layout(FieldLayout::Above).show(ui, |ui, _| {
         preset_grid(ui, tl!("Pattern"), &presets, Some(pt.preset.clone()), ThumbAspect::SQUARE, |cx, rect, name| {
             paint_pattern(&cx.painter, rect, name, fg, bg);
@@ -543,7 +543,7 @@ fn stop_menu(app: &mut crate::SlideApp, ui: &mut Ui, label: &str, g: &Gradient, 
             return;
         };
         // Hung from the marker, so the press of the double click that opened it is not a press outside.
-        let mut menu = Popover::new(Word::plain("Stop color"), Bind::given(open.is_some()))
+        let mut menu = Popover::new(Word::plain(tl!("Stop color")), Bind::given(open.is_some()))
             .id_salt(label)
             .overlay(|overlay| overlay.anchor(Anchor::Rect(marker)))
             .show(ui, |ui, cx| color_menu(app, ui, cx, key, None));

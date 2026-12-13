@@ -211,7 +211,7 @@ fn pictures_and_notes(ui: &mut egui::Ui, model: &PresenterModel<'_>, aspect: f32
             let end = cx.env.resolve(&Word::plain(tl!("End of slide show")).into());
             // Production's cap (next preview: at most 60% of the column); see the ruling above.
             Stack::new().fill_width().room_height(room.y * 0.6).show(ui, |ui, _| {
-                Picture::painter(Word::plain("Next slide"), ThumbAspect::from_ratio(aspect), |cx, rect| match model.next {
+                Picture::painter(Word::plain(tl!("Next slide")), ThumbAspect::from_ratio(aspect), |cx, rect| match model.next {
                     NextPic::Shown(texture) => cx.picture(texture.id, rect, texture.uv(), 0.0),
                     NextPic::Pending | NextPic::End => {
                         cx.surface(rect, SurfaceKind::Panel, craft::ui::style::Corners::None);

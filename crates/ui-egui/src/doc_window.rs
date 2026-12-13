@@ -117,7 +117,7 @@ pub fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                         })
                         .show(ui, |ui, _| {
                             Text::new(title.clone()).role(TypeRole::BodyStrong).show(ui);
-                            Text::new(format!("Slide {} of {n}", slide + 1)).shade(Shade::Muted).show(ui);
+                            Text::new(crate::i18n::fmt(tl!("Slide {n} of {total}"), &[("n", &(slide + 1).to_string()), ("total", &n.to_string())])).shade(Shade::Muted).show(ui);
                         });
                 })
                 .show(ui, |ui, _| {
@@ -155,7 +155,7 @@ fn slide_image(doc: &deckcraft_model::Presentation, key: TexKey) -> egui::ColorI
     let img = deckcraft_render::render_slide(
         doc,
         slide,
-        &RenderOpts { scale: w as f64 / doc.slide_size.width.max(1.0), size: Some((w, h)), edit: true, threads: 0, ..Default::default() },
+        &RenderOpts { scale: w as f64 / doc.slide_size.width.max(1.0), size: Some((w, h)), edit: true, prompt_translate: Some(crate::i18n::t), threads: 0, ..Default::default() },
     );
     crate::textures::to_color_image(&img, grayscale)
 }

@@ -106,9 +106,9 @@ pub(super) fn designer(app: &mut SlideApp, ui: &mut Ui) {
     if ideas.is_empty() {
         Text::new(Word::plain(tl!("Add a title with a picture or some text to get layout ideas."))).shade(Shade::Muted).show(ui);
     }
-    let mut events = grid(ui, Word::plain("Layout ideas"), &ideas, &source, &thumbs);
+    let mut events = grid(ui, Word::plain(tl!("Layout ideas")), &ideas, &source, &thumbs);
     Text::new(Word::plain(tl!("Themes (whole presentation)"))).shade(Shade::Muted).show(ui);
-    events.extend(grid(ui, Word::plain("Presentation themes"), &themes, &source, &thumbs));
+    events.extend(grid(ui, Word::plain(tl!("Presentation themes")), &themes, &source, &thumbs));
     for event in events {
         if let CollectionEvent::Activate(key) = event {
             if let Some(id) = key.strip_prefix("layout:") {

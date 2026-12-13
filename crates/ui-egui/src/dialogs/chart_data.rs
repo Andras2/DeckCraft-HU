@@ -89,7 +89,7 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
     }
     let fields = DialogFields::from_pairs([("id", FieldValue::Int(i64::from(id.0))), ("grid", FieldValue::Json(json!(cells)))]);
     let state = Arc::new(Mutex::new(GridState::default()));
-    let grid = Param::custom("grid", Word::plain("Chart data"), move |ui, fields, custom| {
+    let grid = Param::custom("grid", Word::plain(tl!("Chart data")), move |ui, fields, custom| {
         Stack::new()
             .show(ui, |ui, _| {
                 let Ok(cells) = grid_value(fields) else {
@@ -100,7 +100,7 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
                 let mut changed = false;
                 let mut state = state.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
                 // Every row shows, as the dialog's other rows do; the dialog's body scrolls a long sheet.
-                let out = CellGrid::new(Word::plain("Chart data"), &model, &mut state).headings(false).natural_height(true).show_sheet(ui);
+                let out = CellGrid::new(Word::plain(tl!("Chart data")), &model, &mut state).headings(false).natural_height(true).show_sheet(ui);
                 if let Some(edit) = out.committed
                     && let Some(cell) = model.cells.get_mut(edit.cell.row as usize).and_then(|row| row.get_mut(edit.cell.column as usize))
                 {

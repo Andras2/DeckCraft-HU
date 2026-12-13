@@ -94,11 +94,11 @@ pub(super) fn tab(app: &mut SlideApp, ui: &mut Ui, sh: &deckcraft_model::Shape, 
 }
 
 fn number(ui: &mut Ui, label: &'static str, value: f64, lengths: Option<LengthUnits>, unit: UnitKind, enabled: bool) -> Option<f64> {
-    let mut output = Field::new(Word::plain(label)).enabled(enabled).show(ui, |ui, _| {
+    let mut output = Field::new(Word::plain(tl!(label))).enabled(enabled).show(ui, |ui, _| {
         let binding = Bind::given(Some(value));
         let field = match lengths {
-            Some(lengths) => NumberField::length(Word::plain(label), binding, lengths),
-            None => NumberField::new(Word::plain(label), binding).unit_kind(unit),
+            Some(lengths) => NumberField::length(Word::plain(tl!(label)), binding, lengths),
+            None => NumberField::new(Word::plain(tl!(label)), binding).unit_kind(unit),
         };
         field.step_arrows(StepArrows::Trailing).show(ui)
     });

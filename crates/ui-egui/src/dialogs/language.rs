@@ -81,7 +81,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &Context, _params: &Value) -> HostedPara
                         let row = rows.iter().find(|row| &row.1 == tag);
                         let mut item = ListRow::new(row.map_or_else(|| tag.clone(), |row| row.0.clone()));
                         if row.is_some_and(|row| row.2) {
-                            item = item.detail("(dictionary)");
+                            item = item.detail(tl!("(dictionary)"));
                         }
                         item
                     },

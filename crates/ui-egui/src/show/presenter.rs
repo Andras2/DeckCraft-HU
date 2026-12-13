@@ -290,10 +290,10 @@ fn update_remote_grid(show: &mut Show, doc: &Presentation) {
 }
 
 fn retry_notice(ui: &mut Ui) -> bool {
-    let mut notice = Notice::new(craft::theme::variant::Tone::Warn, Word::plain("Popup blocked. Allow popups, then click to retry."))
+    let mut notice = Notice::new(craft::theme::variant::Tone::Warn, Word::plain(tl!("Popup blocked. Allow popups, then click to retry.")))
         .layout(NoticeLayout::Card)
         .announce(Politeness::Polite)
-        .action(NoticeAction::new(Word::plain("Open presenter window")));
+        .action(NoticeAction::new(Word::plain(tl!("Open presenter window"))));
     let room = ui.available_rect_before_wrap();
     let size = notice.measure_in(ui, craft::behavior::Proposal::Width(room.width()));
     let at = match Env::of(ui).view().direction() {

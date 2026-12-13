@@ -47,9 +47,9 @@ fn theme_tiles(query: &str, limit: usize, blank: bool) -> Vec<NewTile> {
         tiles.push(NewTile::blank());
     }
     let themes = deckcraft_model::theme::builtin_themes();
-    tiles.extend(themes.iter().filter(|theme| query.is_empty() || theme.name.to_lowercase().contains(&query)).take(limit).map(|theme| NewTile {
+    tiles.extend(themes.iter().filter(|theme| query.is_empty() || theme.name.to_lowercase().contains(&query) || tl!(theme.name.as_str()).to_lowercase().contains(&query)).take(limit).map(|theme| NewTile {
         key: NewChoice::Theme(theme.name.clone()),
-        label: theme.name.clone(),
+        label: tl!(theme.name.as_str()).to_owned(),
         detail: String::new(),
         theme: Some(theme.clone()),
     }));
@@ -71,8 +71,8 @@ fn template_tiles(query: &str, limit: usize) -> Vec<NewTile> {
         .take(limit)
         .map(|starter| NewTile {
             key: NewChoice::Template(starter.name.to_owned()),
-            label: starter.name.to_owned(),
-            detail: starter.summary.to_owned(),
+            label: tl!(starter.name).to_owned(),
+            detail: tl!(starter.summary).to_owned(),
             theme: themes.iter().find(|theme| theme.name == starter.theme).cloned(),
         })
         .collect()

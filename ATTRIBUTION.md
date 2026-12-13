@@ -73,6 +73,10 @@ families excluded by `crates/fonts/build.rs`:
 Web (wasm32) builds embed only Inter Regular/Bold (and a Variable face where the Latin manifest
 provides one) and BIZ UDPGothic Regular.
 
+## Bundled Hungarian interface (DeckCraft HU)
+
+Hungarian shared and DeckCraft catalogs are vendored in `crates/ui-egui/i18n-hu` from the supplied craft-i18n Hungarian contribution (DeckCraft: @RolcsialStudio with an AI assistant). Original attribution and MIT/Apache-2.0 license texts are preserved there. Additional Hungarian rows are AI-assisted and pending review.
+
 ## Embedded at build time from craft-i18n (`CRAFT_I18N_DIR`)
 
 Builds with a craft-i18n checkout (at the commit in `craft-i18n.rev`) embed its interface

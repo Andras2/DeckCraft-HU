@@ -105,7 +105,7 @@ pub(super) fn tab(app: &mut SlideApp, ui: &mut Ui, sh: &deckcraft_model::Shape) 
 
 /// An effect amount reads in whole units, so a preset's half-point blur reads "0 pt".
 fn slider(ui: &mut Ui, label: &'static str, value: f64, range: std::ops::RangeInclusive<f64>, unit: UnitKind) -> Option<f64> {
-    SliderField::new(Word::plain(label), Bind::given(value), range)
+    SliderField::new(Word::plain(tl!(label)), Bind::given(value), range)
         .unit_kind(unit)
         .field_decimals(FieldDecimals::Fixed(0))
         .show(ui)
@@ -131,18 +131,18 @@ fn preset_label(name: &str) -> String {
 }
 
 fn three_d_combo(app: &mut SlideApp, ui: &mut Ui, label: &'static str, key: &str, current: &str, options: &[&str]) {
-    let entries: Vec<_> = options.iter().map(|&option| Entry::new(option.to_owned(), preset_label(option))).collect();
+    let entries: Vec<_> = options.iter().map(|&option| Entry::new(option.to_owned(), tl!(&preset_label(option)).to_owned())).collect();
     let mut output =
-        Field::new(Word::plain(label)).show(ui, |ui, _| Select::new(Word::plain(label), Bind::given(current.to_owned()), &entries).show(ui));
+        Field::new(Word::plain(tl!(label))).show(ui, |ui, _| Select::new(Word::plain(tl!(label)), Bind::given(current.to_owned()), &entries).show(ui));
     if let Some(value) = output.settle(|_, out| out.events.committed().cloned()).flatten() {
         run(app, "shape.effects", json!({"threeD": {key: value}}));
     }
 }
 
 fn three_d_number(app: &mut SlideApp, ui: &mut Ui, label: &'static str, value: f64, unit: UnitKind, key: &str) {
-    let mut output = Field::new(Word::plain(label))
+    let mut output = Field::new(Word::plain(tl!(label)))
         .id_salt(key)
-        .show(ui, |ui, _| NumberField::new(Word::plain(label), Bind::given(Some(value))).unit_kind(unit).show(ui));
+        .show(ui, |ui, _| NumberField::new(Word::plain(tl!(label)), Bind::given(Some(value))).unit_kind(unit).show(ui));
     if let Some(value) = output.settle(|_, out| out.events.committed().copied().flatten()).flatten() {
         run(app, "shape.effects", json!({"threeD": {key: value}}));
     }

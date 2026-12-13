@@ -18,6 +18,10 @@ pub(super) fn comments(app: &mut SlideApp, ui: &mut Ui) {
     }
     Divider::horizontal().show(ui);
     let threads = app.session.active().map(|st| threads(&st.doc)).unwrap_or_default();
+    if threads.is_empty() {
+        craft::ui::display::Text::new(tl!("No comments yet.")).show(ui);
+        return;
+    }
     // The replies form writes each comment's date and time, so it needs no clock.
     let out = CommentsPanel::new(Word::plain("Comments"), &threads, &mut app.comments_pane)
         .header(CommentsHeader::Hosted)

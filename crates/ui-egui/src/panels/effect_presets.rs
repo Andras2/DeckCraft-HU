@@ -61,7 +61,7 @@ pub(super) fn shadow_preset_id(fx: &Effects) -> &'static str {
 /// A row of shadow preset tiles; returns the id of the one clicked.
 pub(super) fn shadow_row(ui: &mut Ui, current: &str) -> Option<&'static str> {
     let words = Env::of(ui).words::<PresetWords>();
-    let presets: Vec<_> = SHADOWS.iter().map(|&(id, label)| (id, Word::plain(label).into())).collect();
+    let presets: Vec<_> = SHADOWS.iter().map(|&(id, label)| (id, Word::plain(tl!(label)).into())).collect();
     preset_grid(
         ui,
         words.shadow.as_str(),

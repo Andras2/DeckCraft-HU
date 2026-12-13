@@ -92,7 +92,7 @@ impl DisplayOrder<usize> for AlbumRows<'_> {
 impl ItemSource<usize> for AlbumRows<'_> {}
 
 fn choice(key: &str, label: &str, default: &str, options: &[(&str, &str)]) -> Param {
-    let options = options.iter().map(|(id, name)| ((*id).into(), Label::from((*name).to_string()))).collect();
+    let options = options.iter().map(|(id, name)| ((*id).into(), Label::from(tl!(*name).to_string()))).collect();
     Param::new(key, Label::from(label.to_string()), ParamKind::choice(options, Some(default.into())))
 }
 
@@ -120,7 +120,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
             Stack::new()
                 .show(ui, |ui, _| {
                     let Ok(mut list) = items(fields) else {
-                        Text::new("The picture list is invalid").show(ui);
+                        Text::new(tl!("The picture list is invalid")).show(ui);
                         return;
                     };
                     let mut sel = selected(fields, &list);
