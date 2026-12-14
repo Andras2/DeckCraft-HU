@@ -169,6 +169,9 @@ fn detect_system_lang() -> Lang {
     if let Some(l) = std::env::var("DECKCRAFT_LANGUAGE").ok().and_then(|v| lang_from_tag(&v)) {
         return l;
     }
+    if crate::hu_distribution() {
+        return Lang::from_code("hu").unwrap_or(Lang::EN);
+    }
     let tags: Vec<String> = sys_locale::get_locales().take(16).collect();
     first_supported(tags.iter().map(String::as_str)).unwrap_or(Lang::EN)
 }

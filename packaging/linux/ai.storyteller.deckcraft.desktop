@@ -2,7 +2,9 @@
 Type=Application
 Name=DeckCraft
 GenericName=Presentation
+GenericName[hu]=Bemutatókészítő
 Comment=Create and present slide decks
+Comment[hu]=Bemutatók készítése és vetítése
 Exec=deckcraft %F
 TryExec=deckcraft
 Icon=ai.storyteller.deckcraft

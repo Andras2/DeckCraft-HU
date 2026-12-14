@@ -571,7 +571,7 @@ fn check_lang(doc: &deckcraft_model::Presentation, p: &Value) -> String {
             }
         });
     }
-    found.unwrap_or_else(|| "en-US".into())
+    found.unwrap_or_else(|| doc.default_proofing_language().to_owned())
 }
 
 fn spelling(s: &mut Session, p: &Value) -> Result<Value> {

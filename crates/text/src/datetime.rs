@@ -4,7 +4,7 @@
 //! The field types and their formats follow ECMA-376 Part 1, §21.1.2.2.4 (`fld`): `datetime1`
 //! to `datetime13`, written as in PowerPoint's English (United States) Date and Time list.
 //! `datetime` and `datetimeFigureOut` show the language's short date. Numeric dates follow the
-//! run's language; formats with month or day names, or AM/PM, are only computed for English, so
+//! run's language; formats with month or day names, or AM/PM, are computed for English and Hungarian, so
 //! other languages keep the text the file was saved with.
 
 /// A local date and time: what the clock read, or a fixed moment (tests, deterministic output).
@@ -85,12 +85,15 @@ pub const DATE_KINDS: [&str; 13] = [
 
 /// The text date/time field `kind` shows at `now` in a run of language `lang` (BCP 47, e.g.
 /// `en-US`). `None` when `kind` isn't a date/time type this knows, `now` isn't a real date, or
-/// the format needs names in a language other than English: the field keeps its saved text.
+/// the format needs names in a language other than English or Hungarian: the field keeps its saved text.
 pub fn field_text(kind: &str, lang: Option<&str>, now: DateTime) -> Option<String> {
     if !now.is_valid() {
         return None;
     }
     let lang = lang.map(str::trim).filter(|l| !l.is_empty()).unwrap_or("en-US").to_ascii_lowercase();
+    if matches!(lang.as_str(), "hu" | "hu-hu" | "hu_hu") {
+        return hungarian_field_text(kind, now);
+    }
     let english = lang == "en" || lang.starts_with("en-");
     let month = MONTHS.get(now.month.checked_sub(1)? as usize)?;
     let mon = month.get(..3)?;
@@ -132,6 +135,35 @@ pub fn field_text(kind: &str, lang: Option<&str>, now: DateTime) -> Option<Strin
     }
 }
 
+/// Hungarian numeric and named dates; 12-hour fields retain the de./du. distinction.
+fn hungarian_field_text(kind: &str, now: DateTime) -> Option<String> {
+    const MONTH: [&str; 12] = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
+    const SHORT: [&str; 12] = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."];
+    const DAY: [&str; 7] = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+    let (y, m, d, h, mi, s) = (now.year, now.month, now.day, now.hour, now.minute, now.second);
+    let month = MONTH.get((m - 1) as usize)?;
+    let mon = SHORT.get((m - 1) as usize)?;
+    let day = DAY.get(now.weekday())?;
+    let short = format!("{y:04}.{m:02}.{d:02}.");
+    let h12 = if h % 12 == 0 { 12 } else { h % 12 };
+    let period = if h < 12 { "de." } else { "du." };
+    Some(match kind {
+        "datetime" | "datetimeFigureOut" | "datetime1" => short,
+        "datetime2" => format!("{y}. {month} {d}., {day}"),
+        "datetime3" | "datetime4" => format!("{y}. {month} {d}."),
+        "datetime5" => format!("{y}. {mon} {d}."),
+        "datetime6" => format!("{y}. {month}"),
+        "datetime7" => format!("{y}. {mon}"),
+        "datetime8" => format!("{short} {period} {h12}:{mi:02}"),
+        "datetime9" => format!("{short} {period} {h12}:{mi:02}:{s:02}"),
+        "datetime10" => format!("{h:02}:{mi:02}"),
+        "datetime11" => format!("{h:02}:{mi:02}:{s:02}"),
+        "datetime12" => format!("{period} {h12}:{mi:02}"),
+        "datetime13" => format!("{period} {h12}:{mi:02}:{s:02}"),
+        _ => return None,
+    })
+}
+
 /// The short (numeric) date of language `lang` (lower case), US order unless the language is
 /// known to write its dates another way.
 fn short_date(lang: &str, t: DateTime) -> String {
@@ -157,6 +189,15 @@ mod tests {
     use super::*;
 
     const FRI: DateTime = DateTime { year: 2026, month: 10, day: 9, hour: 20, minute: 5, second: 7 };
+
+    #[test]
+    fn hungarian_date_fields() {
+        let t = DateTime::new(2026, 12, 13, 13, 5, 7);
+        assert_eq!(field_text("datetime1", Some("hu-HU"), t).as_deref(), Some("2026.12.13."));
+        assert_eq!(field_text("datetime2", Some("hu-HU"), t).as_deref(), Some("2026. december 13., vasárnap"));
+        assert_eq!(field_text("datetime10", Some("hu-HU"), t).as_deref(), Some("13:05"));
+        assert!(DATE_KINDS.iter().all(|k| field_text(k, Some("hu-HU"), t).is_some()));
+    }
 
     #[test]
     fn english_formats_of_every_type() {

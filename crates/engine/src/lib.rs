@@ -351,6 +351,8 @@ pub struct Prefs {
     pub duplicate_offset: f64,
     pub autocorrect: bool,
     pub smart_quotes: bool,
+    /// Automatic spelling marks and context-menu suggestions. Manual review is independent.
+    pub live_spelling: bool,
     /// AutoCorrect options (Tools ▸ AutoCorrect): fix TWo INitial CApitals, capitalize the first
     /// letter of sentences and the names of days, fix accidental cAPS lOCK, and replace 1/2, 1/4
     /// and 3/4 with fraction characters; AutoFormat superscripts ordinals (1st) and starts
@@ -373,6 +375,9 @@ pub struct Prefs {
     /// The unit the rulers, the Format pane and the size dialogs show (Preferences); the deck
     /// itself always stores points.
     pub units: deckcraft_geom::Unit,
+    /// Typeface and free text-box size for new, unthemed presentations.
+    pub default_font: String,
+    pub default_font_size: f64,
 }
 
 impl Default for Prefs {
@@ -384,6 +389,8 @@ impl Default for Prefs {
             duplicate_offset: 12.0,
             autocorrect: true,
             smart_quotes: true,
+            // Avoid expensive dictionary checks during editing until explicitly enabled.
+            live_spelling: false,
             ac_two_initials: true,
             ac_sentence_caps: true,
             ac_days: true,
@@ -396,7 +403,9 @@ impl Default for Prefs {
             author: "Presenter".into(),
             undo_limit: 500,
             recovery_minutes: 1.0,
-            units: deckcraft_geom::Unit::Inches,
+            units: deckcraft_geom::Unit::Centimeters,
+            default_font: "Times New Roman".into(),
+            default_font_size: 12.0,
         }
     }
 }
@@ -414,6 +423,10 @@ impl Prefs {
         self.duplicate_offset = within(self.duplicate_offset, -1000.0, 1000.0, d.duplicate_offset);
         self.undo_limit = self.undo_limit.min(MAX_UNDO_LIMIT);
         self.recovery_minutes = within(self.recovery_minutes, 0.1, 24.0 * 60.0, d.recovery_minutes);
+        if self.default_font.trim().is_empty() || self.default_font.chars().count() > 128 || self.default_font.chars().any(char::is_control) {
+            self.default_font = d.default_font;
+        }
+        self.default_font_size = within(self.default_font_size, 1.0, 400.0, d.default_font_size);
         if self.author.chars().count() > 256 {
             self.author = self.author.chars().take(256).collect();
         }

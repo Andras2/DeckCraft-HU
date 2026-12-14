@@ -31,20 +31,30 @@ impl Default for Runtime {
             updater: Updater::new(&crate::UPDATE_APP, VERSION),
             enabled: false,
             check_requested: false,
-            stable_services: crate::os_window::stable_services_allowed(),
+            stable_services: !crate::hu_distribution() && crate::os_window::stable_services_allowed(),
         }
     }
 }
 
 pub(crate) fn enable(app: &mut SlideApp) {
-    app.updates_rt.enabled = true;
+    if app.updates_rt.stable_services {
+        app.updates_rt.enabled = true;
+    }
+}
+
+fn disabled_update_notice() -> String {
+    if crate::hu_distribution() {
+        crate::i18n::t("Updates for DeckCraft HU are available from its own GitHub releases.").into()
+    } else {
+        NIGHTLY_UPDATES.into()
+    }
 }
 
 /// Help > Check for Updates…: runs a check and reports the outcome either way. Nightly has no
 /// update check of its own (the Launcher owns the install) and never touches Stable's updater.
 pub(crate) fn request_check(app: &mut SlideApp) -> Result<(), String> {
     if !app.updates_rt.stable_services {
-        return Err(NIGHTLY_UPDATES.into());
+        return Err(disabled_update_notice());
     }
     if !matches!(app.updates_rt.updater.status(), Status::Checking) {
         app.updates_rt.check_requested = true;
@@ -129,7 +139,7 @@ fn apply_action(app: &mut SlideApp, ctx: &egui::Context, action: Action) {
 /// Offers an update or returns the Nightly update notice.
 pub(crate) fn offer(app: &mut SlideApp, tag: &str) -> Result<(), String> {
     if !app.updates_rt.stable_services {
-        return Err(NIGHTLY_UPDATES.into());
+        return Err(disabled_update_notice());
     }
     // The release's page is the app's release on GitHub, which the prompt's What's new link opens.
     let html_url = format!("https://github.com/{}/releases/tag/{tag}", crate::UPDATE_APP.repo);

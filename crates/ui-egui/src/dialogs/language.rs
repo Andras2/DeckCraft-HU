@@ -24,7 +24,7 @@ pub fn selected_language(app: &SlideApp) -> (String, bool) {
         _ => st.selection.shapes.first().and_then(|id| st.shape(*id)).and_then(|sh| run(sh, None)),
     };
     let props = props.unwrap_or_default();
-    (props.lang.unwrap_or_else(|| "en-US".into()), props.no_proof == Some(true))
+    (props.lang.unwrap_or_else(|| st.doc.default_proofing_language().to_owned()), props.no_proof == Some(true))
 }
 
 use craft::behavior::{Selection, keyed};

@@ -1044,6 +1044,11 @@ impl Default for Presentation {
 }
 
 impl Presentation {
+    /// Language inherited by untagged text, persisted in the presentation default text style.
+    pub fn default_proofing_language(&self) -> &str {
+        self.default_text_style.level(0).and_then(|l| l.run.lang.as_deref()).filter(|l| !l.is_empty()).unwrap_or("en-US")
+    }
+
     /// A fresh id, unique across slides, shapes, layouts, masters and media in this deck. `None`
     /// once every id is in use (a hostile file can arrive that way): the deck cannot grow
     /// further, and callers must refuse the change rather than duplicate ids (#407).

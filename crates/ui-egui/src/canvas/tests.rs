@@ -564,6 +564,7 @@ fn canvas_menu_rows_follow_the_selection() {
         h.run_steps(3);
         let p = if matches!(case, Case::Repeated) {
             let st = h.state().session.active().unwrap().clone();
+            h.state_mut().session.prefs.live_spelling = true;
             h.state_mut().squiggles.disabled = false;
             h.state_mut().squiggles.settle(&st);
             let para = &st.shape(id.unwrap()).unwrap().text.as_ref().unwrap().paragraphs[1];
@@ -619,6 +620,7 @@ fn delete_repeated_word_leaves_text_that_changed_under_the_menu() {
     h.state_mut().run("text.set", json!({"id": id, "text": "go go now"})).unwrap();
     h.run_steps(3);
     let st = h.state().session.active().unwrap().clone();
+    h.state_mut().session.prefs.live_spelling = true;
     h.state_mut().squiggles.disabled = false;
     h.state_mut().squiggles.settle(&st);
     let para = &st.shape(id).unwrap().text.as_ref().unwrap().paragraphs[0];

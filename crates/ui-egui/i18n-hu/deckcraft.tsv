@@ -2055,3 +2055,8 @@ transition.effect	Wipe	Törlés
 @id	hyperlink.topOfDocument	A dokumentum eleje
 @id	hyperlink.highlightClick	Kattintás kiemelése
 @id	hyperlink.remove	Hivatkozás eltávolítása
+	Default font for new blank presentations	Új üres bemutatók alapértelmezett betűtípusa
+	Default text box size (pt)	Új szövegdobozok betűmérete (pt)
+	Month names and 12-hour times are available for English and Hungarian. Other languages list numeric dates and 24-hour times.	Az angol és magyar nyelvnél hónapnevek és 12 órás időformátumok is választhatók. Más nyelveknél numerikus dátum és 24 órás időformátum érhető el.
+	Check spelling as you type	Helyesírás-ellenőrzés gépelés közben
+	Updates for DeckCraft HU are available from its own GitHub releases.	A magyar DeckCraft frissítései a saját GitHub-kiadásokból érhetők el.

@@ -9,7 +9,7 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &serde_j
     let hf = app.session.active().map(|st| st.doc.header_footer.clone()).unwrap_or_default();
     let fmt_now = if hf.date_format.is_empty() { "datetime1".to_owned() } else { hf.date_format.clone() };
     let formats: Vec<(String, craft::ui::runtime::env::Label)> =
-        super::date_time::date_rows("en-US").into_iter().map(|(id, label)| (id.to_owned(), label.into())).collect();
+        super::date_time::date_rows(app.session.active().map(|st| st.doc.default_proofing_language()).unwrap_or("en-US")).into_iter().map(|(id, label)| (id.to_owned(), label.into())).collect();
     // The rows are built on each pass, so their translated labels follow a language switch. #1488's catalog rows
     // for the nested captions keep its two-space indent; the form indents them itself, so the spaces are trimmed.
     HostedParamDialog::new(ctx, "headerFooter", DialogFields::new(), move |fields| {

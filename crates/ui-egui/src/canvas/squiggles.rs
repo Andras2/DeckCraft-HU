@@ -61,7 +61,7 @@ fn default_lang(st: &DocState) -> String {
             return l;
         }
     }
-    "en-US".into()
+    st.doc.default_proofing_language().to_owned()
 }
 
 /// A word under a squiggle: `(tag, start, end)`.
@@ -374,7 +374,7 @@ fn word_of(st: &DocState, tag: Tag, a: usize, b: usize) -> Option<String> {
 
 /// Shows spelling marks over the slide picture through the canvas environment's flag style.
 pub(crate) fn show_marks(app: &mut crate::SlideApp, ui: &mut egui::Ui, space: &craft::ui::canvas::CanvasSpace) {
-    if app.anim_preview_active() {
+    if !app.session.prefs.live_spelling || app.anim_preview_active() {
         return;
     }
     let Some(st) = app.session.active() else { return };

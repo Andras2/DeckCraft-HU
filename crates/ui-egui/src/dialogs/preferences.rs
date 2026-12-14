@@ -31,9 +31,12 @@ pub(crate) struct PrefDraft {
     ui_scale: f64,
     /// The unit shared with the automation preferences writer.
     pub(crate) units: Unit,
+    default_font: String,
+    default_font_size: String,
     smart_guides: bool,
     snap_to_grid: bool,
     smart_quotes: bool,
+    live_spelling: bool,
     autocorrect: bool,
     author: String,
     ac_two_initials: bool,
@@ -84,9 +87,12 @@ pub(crate) fn of(app: &SlideApp) -> PrefDraft {
         dark: app.ui.brightness == Brightness::Dark,
         ui_scale: f64::from(app.ui.ui_scale),
         units: prefs.units,
+        default_font: prefs.default_font.clone(),
+        default_font_size: prefs.default_font_size.to_string(),
         smart_guides: prefs.smart_guides,
         snap_to_grid: prefs.snap_to_grid,
         smart_quotes: prefs.smart_quotes,
+        live_spelling: prefs.live_spelling,
         autocorrect: prefs.autocorrect,
         author: prefs.author.clone(),
         ac_two_initials: prefs.ac_two_initials,
@@ -129,6 +135,7 @@ pub(crate) fn write(app: &mut SlideApp, draft: &PrefDraft) {
         smart_guides,
         snap_to_grid,
         smart_quotes,
+        live_spelling,
         autocorrect,
         ac_two_initials,
         ac_sentence_caps,
@@ -138,6 +145,13 @@ pub(crate) fn write(app: &mut SlideApp, draft: &PrefDraft) {
         ac_ordinals,
         ac_lists,
     );
+    let family = draft.default_font.trim();
+    if !family.is_empty() && family.chars().count() <= 128 && !family.chars().any(char::is_control) {
+        prefs.default_font = family.to_owned();
+    }
+    if let Ok(size) = draft.default_font_size.trim().replace(',', ".").parse::<f64>() {
+        if size.is_finite() && (1.0..=400.0).contains(&size) { prefs.default_font_size = size; }
+    }
     if prefs.author != draft.author {
         prefs.author.clone_from(&draft.author);
     }
@@ -301,6 +315,8 @@ impl PreferencesModel for PreferencesDialog {
                     ),
                 )
                 .pills(true),
+                RowSpec::new("defaultFont", tl!("Default font for new blank presentations"), RowKind::Text(&d.default_font)),
+                RowSpec::new("defaultFontSize", tl!("Default text box size (pt)"), RowKind::Text(&d.default_font_size)),
             ],
         );
         let editing = GroupSpec::new(
@@ -309,6 +325,7 @@ impl PreferencesModel for PreferencesDialog {
                 RowSpec::new("smartGuides", tl!("Show smart guides"), RowKind::Bool(d.smart_guides)),
                 RowSpec::new("snapToGrid", tl!("Snap objects to grid"), RowKind::Bool(d.snap_to_grid)),
                 RowSpec::new("smartQuotes", tl!("Replace straight quotes with smart quotes"), RowKind::Bool(d.smart_quotes)),
+                RowSpec::new("liveSpelling", tl!("Check spelling as you type"), RowKind::Bool(d.live_spelling)),
                 RowSpec::new("autocorrect", tl!("AutoCorrect as you type"), RowKind::CustomRows).keywords("AutoCorrect Options"),
                 RowSpec::new("author", tl!("Your name (comments)"), RowKind::Text(&d.author)),
             ],

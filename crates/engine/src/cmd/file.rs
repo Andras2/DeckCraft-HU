@@ -114,11 +114,42 @@ fn new(s: &mut Session, p: &Value) -> Result<Value> {
         let chosen = crate::templates::find(name).map(|t| t.name);
         (doc, chosen)
     } else {
-        let theme = theme_name.and_then(theme_named).unwrap_or_default();
-        (defaults::blank_presentation(size, theme, !bool_or(p, "blank", false)), None)
+        let mut theme = theme_name.and_then(theme_named).unwrap_or_default();
+        let use_default_font = theme_name.is_none();
+        if use_default_font {
+            theme.fonts.major.latin.clone_from(&s.prefs.default_font);
+            theme.fonts.minor.latin.clone_from(&s.prefs.default_font);
+            theme.fonts.name = s.prefs.default_font.clone();
+        }
+        let mut doc = defaults::blank_presentation(size, theme, !bool_or(p, "blank", false));
+        // Only newly created documents: imported files and explicitly selected starter templates retain their styles.
+        for level in doc.default_text_style.levels.iter_mut().flatten() {
+            level.run.lang = Some("hu-HU".into());
+            if use_default_font { level.run.size = Some(s.prefs.default_font_size); }
+        }
+        for master in &mut doc.masters {
+            let master = Arc::make_mut(master);
+            for style in [&mut master.title_style, &mut master.body_style, &mut master.other_style] {
+                for level in style.levels.iter_mut().flatten() {
+                    level.run.lang = Some("hu-HU".into());
+                }
+            }
+            if use_default_font {
+                for level in master.other_style.levels.iter_mut().flatten() {
+                    level.run.size = Some(s.prefs.default_font_size);
+                }
+            }
+        }
+        (doc, None)
     };
     let slides = doc.slides.len();
     let title = s.next_untitled();
+    // Localize only the generated name of a new Hungarian document.
+    let title = if doc.default_proofing_language().eq_ignore_ascii_case("hu-HU") {
+        title.replacen("Presentation", "Bemutató", 1)
+    } else {
+        title
+    };
     let i = s.add_document(DocState::new(doc, None, title));
     let mut out = json!({"document": i, "slides": slides});
     if let Some(name) = template_name {

@@ -1294,3 +1294,5 @@ theme	Appearance	Kinézet
 	Case Sensitive	Kis- és nagybetűk megkülönböztetése
 	Checkerboard	Sakktábla
 	User	Felhasználó
+	Do you want to save the changes you made to “{name}” before quitting?	Menteni szeretné a(z) „{name}” bemutató módosításait kilépés előtt?
+	Do you want to save the changes you made to “{name}” before closing?	Menteni szeretné a(z) „{name}” bemutató módosításait bezárás előtt?

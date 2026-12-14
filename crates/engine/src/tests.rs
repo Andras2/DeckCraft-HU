@@ -11,6 +11,28 @@ fn session() -> Session {
 }
 
 #[test]
+fn hungarian_new_document_defaults() {
+    let mut s = Session::new();
+    assert_eq!(s.prefs.units, deckcraft_geom::Unit::Centimeters);
+    s.execute("file.new", &json!({})).unwrap();
+    let doc = &s.doc().unwrap().doc;
+    assert_eq!(doc.default_proofing_language(), "hu-HU");
+    assert_eq!(doc.masters[0].theme.fonts.major.latin, "Times New Roman");
+    assert_eq!(doc.masters[0].theme.fonts.minor.latin, "Times New Roman");
+    assert_eq!(doc.default_text_style.level(0).unwrap().run.size, Some(12.0));
+    let pptx = deckcraft_pptx::export(doc).unwrap();
+    let reopened = deckcraft_pptx::import(&pptx).unwrap();
+    assert_eq!(reopened.default_proofing_language(), "hu-HU");
+    assert_eq!(reopened.masters[0].theme.fonts.minor.latin, "Times New Roman");
+    s.prefs.default_font = "Arial".into();
+    s.prefs.default_font_size = 16.0;
+    s.execute("file.new", &json!({})).unwrap();
+    assert_eq!(s.doc().unwrap().doc.masters[0].theme.fonts.minor.latin, "Arial");
+    assert_eq!(s.doc().unwrap().doc.default_text_style.level(0).unwrap().run.size, Some(16.0));
+    assert_eq!(s.documents()[0].doc.masters[0].theme.fonts.minor.latin, "Times New Roman");
+}
+
+#[test]
 fn new_presentation_and_slides() {
     let mut s = session();
     assert_eq!(s.doc().unwrap().doc.slides.len(), 1);

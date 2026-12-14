@@ -90,6 +90,7 @@ fn squiggles_mark_misspelt_words_in_the_background() {
         .unwrap();
     session.execute("edit.select", &json!({"ids": []})).unwrap();
     let mut h = harness_with(session, Services::default(), Harness::builder().with_size(egui::vec2(1100.0, 700.0)), |_| {});
+    h.state_mut().session.prefs.live_spelling = true;
     h.run_steps(4);
     if let (Ok(path), Ok(img)) = (std::env::var("DECKCRAFT_PNG_OUT_SQUIGGLES"), h.render()) {
         let _ = img.save(path);
@@ -159,6 +160,7 @@ fn squiggles_in_table_cells_and_notes_and_on_the_ui_thread() {
         .unwrap();
     session.execute("edit.select", &json!({"ids": []})).unwrap();
     let mut h = harness_with(session, Services::default(), Harness::builder().with_size(egui::vec2(1100.0, 760.0)), |_| {});
+    h.state_mut().session.prefs.live_spelling = true;
     h.state_mut().squiggles.force_inline = true;
     h.run_steps(6);
     let st = h.state().session.active().unwrap().clone();
@@ -238,6 +240,7 @@ fn notes_menu_language_dialog_and_repeated_words() {
         })
         .unwrap();
     let mut h = harness_with(session, Services::default(), Harness::builder().with_size(egui::vec2(1100.0, 760.0)), |_| {});
+    h.state_mut().session.prefs.live_spelling = true;
     h.state_mut().ui.notes = true;
     h.run_steps(8);
     let st = h.state().session.active().unwrap().clone();

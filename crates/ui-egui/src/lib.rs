@@ -12,6 +12,11 @@ macro_rules! tl {
     };
 }
 
+/// Opt-in Hungarian distribution, selected at compile time by the release workflow.
+pub fn hu_distribution() -> bool {
+    matches!(option_env!("DECKCRAFT_HU_DISTRIBUTION"), Some("1"))
+}
+
 /// DeckCraft's identity for the update prompt and installed application menu.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {

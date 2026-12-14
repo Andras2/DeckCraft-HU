@@ -23,7 +23,13 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut Ui, canvas: &Response, ask: Opti
             app.session.tool.edit_vertex = Some((path, index));
         }
         let view = app.canvas_view;
-        app.squiggles.menu_word = app.session.active().and_then(|st| app.squiggles.word_at(st, view.to_doc(at), 4.0 / view.zoom));
+        // Never run synchronous spelling suggestions for a text selection or when live checking is off.
+        app.squiggles.menu_word = if app.session.prefs.live_spelling {
+            app.session.active().filter(|st| !st.selection.text.as_ref().is_some_and(|text| text.is_range()))
+                .and_then(|st| app.squiggles.word_at(st, view.to_doc(at), 4.0 / view.zoom))
+        } else {
+            None
+        };
     }
     let Some(menu) = &app.canvas_menu else { return };
     let at = menu.at;
@@ -34,7 +40,7 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut Ui, canvas: &Response, ask: Opti
             edit_points_menu(app, ui, &shape);
             return;
         }
-        if let Some(word) = app.squiggles.menu_word.clone() {
+        if app.session.prefs.live_spelling && let Some(word) = app.squiggles.menu_word.clone() {
             spelling_menu(app, ui, &word);
         }
         for (label, id) in [("Cut", "edit.cut"), ("Copy", "edit.copy"), ("Paste", "edit.paste")] {

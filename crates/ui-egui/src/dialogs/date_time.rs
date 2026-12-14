@@ -16,9 +16,10 @@ const DATE_LANGS: &[(&str, &str)] = &[
     ("fr-FR", "French (France)"),
     ("ja-JP", "Japanese"),
     ("sv-SE", "Swedish"),
+    ("hu-HU", "Hungarian (Hungary)"),
 ];
 
-/// Samples `field_text` can compute for `lang`. Named months and AM/PM exist for English only;
+/// Samples `field_text` can compute for `lang`. Named months and 12-hour times exist for English and Hungarian;
 /// other languages keep the numeric date and the 24-hour times.
 pub(super) fn date_rows(lang: &str) -> Vec<(&'static str, String)> {
     let now = deckcraft_text::datetime::DateTime::now_local();
@@ -37,8 +38,10 @@ pub(super) fn date_rows(lang: &str) -> Vec<(&'static str, String)> {
 }
 
 /// Opens date format, language and automatic updating settings.
-pub(crate) fn open(_app: &SlideApp, ctx: &Context, _params: &Value) -> HostedParamDialog {
-    HostedParamDialog::new(ctx, "dateTime", DialogFields::new(), |fields| {
+pub(crate) fn open(app: &SlideApp, ctx: &Context, _params: &Value) -> HostedParamDialog {
+    let selected = super::language::selected_language(app).0;
+    let default_lang = DATE_LANGS.iter().find(|(tag, _)| tag.eq_ignore_ascii_case(&selected)).map(|(tag, _)| *tag).unwrap_or("en-US");
+    HostedParamDialog::new(ctx, "dateTime", DialogFields::new(), move |fields| {
         let params = vec![
             // A Word keeps its colon: the list's heading reads "Available formats:", as production's does.
             Param::custom("format", Word::plain(tl!("Available formats:")), |ui, fields, _| {
@@ -70,13 +73,13 @@ pub(crate) fn open(_app: &SlideApp, ctx: &Context, _params: &Value) -> HostedPar
             Param::new(
                 "language",
                 tl!("Language"),
-                ParamKind::choice(DATE_LANGS.iter().map(|(tag, name)| ((*tag).into(), (*name).into())).collect(), Some("en-US".into())),
+                ParamKind::choice(DATE_LANGS.iter().map(|(tag, name)| ((*tag).into(), tl!(*name).into())).collect(), Some(default_lang.into())),
             ),
             // PLAN: plan error: no secondary-text note row in ParamKind
             Param::read_only_text(
                 "language_note",
                 "",
-                tl!("Month names and AM/PM are listed for English. Other languages list the numeric date and 24-hour time."),
+                tl!("Month names and 12-hour times are available for English and Hungarian. Other languages list numeric dates and 24-hour times."),
             )
             .full_width(),
             Param::new("update", tl!("Update automatically"), ParamKind::bool(true)),
