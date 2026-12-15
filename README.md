@@ -1,197 +1,419 @@
-# DeckCraft HU – magyar kiadás
+# DeckCraft – Unofficial Hungarian Edition
 
-**Nyílt forráskódú bemutatókészítő, magyar kezelőfelülettel és magyar dokumentumbeállításokkal.**
+## 🇭🇺 A magyar nyelvű kiadásról
 
-[Letöltések és kiadások](https://github.com/Andras2/DeckCraft-HU/releases) · [Fordítási állapot](https://github.com/Andras2/DeckCraft-HU/actions) · [Hibajelentés](https://github.com/Andras2/DeckCraft-HU/issues) · [Eredeti projekt](https://github.com/storytold/deckcraft)
+Ez a tároló az eredeti DeckCraft alkalmazás nem hivatalos, független magyar nyelvű kiadását tartalmazza Windows és Linux rendszerekre.
 
-> A DeckCraft HU az eredeti [DeckCraft](https://github.com/storytold/deckcraft) nem hivatalos, önállóan karbantartott magyar kiadása. Nem az ArtCraft csapat hivatalos terjesztése. A magyar változat az eredeti nyílt forráskódra, annak funkcióira és licenceire épül. Elsősorban magyar nyelvű oktatási és intézményi Windows–Lubuntu környezethez készült.
+A magyarosítás egy egyszeri, önálló projekt keretében készült, hogy az alkalmazás a magyar nyelvű felhasználók számára is könnyebben és kényelmesebben használható legyen.
 
-**A kiadás alapja:** DeckCraft 0.20.0. A magyar változat kiadásait a `hu-v*` Git-címkék azonosítják. Az alkalmazásban látható eredeti verziószám ettől eltérhet. A ténylegesen letölthető csomagok és aktuális magyar verziók a Releases oldalon találhatók.
+- Nem állok kapcsolatban az eredeti alkalmazás fejlesztőivel.
+- A projekt nem hivatalos, és nem az eredeti fejlesztők támogatásával készült.
+- Rendszeres frissítést, folyamatos karbantartást és technikai támogatást nem vállalok.
+- Az eredeti fejlesztők és közösségi fordítók munkáját, szerzői jogait és a projekt licenceit tiszteletben tartom.
 
-## Tartalom
+A magyarosítás célja a meglévő magyar fordítások megőrzése és kiegészítése, valamint a magyar nyelvű felhasználói élmény javítása.
 
-- [A program bemutatása](#a-program-bemutatása)
-- [A magyar kiadás újdonságai](#a-magyar-kiadás-újdonságai)
-- [Funkciók és fájlformátumok](#funkciók-és-fájlformátumok)
-- [Letöltés és telepítés](#letöltés-és-telepítés)
-- [Frissítés és intézményi telepítés](#frissítés-és-intézményi-telepítés)
-- [Fejlesztőknek és karbantartóknak](#fejlesztőknek-és-karbantartóknak)
-- [Fejlesztési állapot és korlátok](#fejlesztési-állapot-és-korlátok)
-- [A magyar irodai csomag](#a-magyar-irodai-csomag)
-- [Licenc és közreműködők](#licenc-és-közreműködők)
+A magyar nyelvű kiadás telepítőcsomagjai a [Releases](https://github.com/Andras2/DeckCraft-HU/releases) menüpontban érhetők el.
 
-## A program bemutatása
+Eredeti projekt: [storytold/deckcraft](https://github.com/storytold/deckcraft). Az alább megőrzött eredeti dokumentáció az eredeti alkalmazásra vonatkozik; annak letöltési és frissítési útmutatói nem feltétlenül érvényesek erre a magyar kiadásra.
 
-A DeckCraft az ArtCraft csapat Rust nyelven fejlesztett bemutatókészítője. A menüszalag, a dianézetek, a diaminták és az alakzatok formázása a megszokott prezentációs munkafolyamatokat támogatják. A natív fájlformátum a PPTX. A magyar kiadás iskolai előadások, tananyagok és irodai bemutatók készítéséhez készült.
+Köszönöm az eredeti fejlesztők és a közösségi fordítók értékes munkáját!
 
-Az eredeti alkalmazás natív Rust kódbázisra és egui felületre épül, az alapvető dokumentumkezelés helyben történik. Az eredeti projekt más operációs rendszereket és webes futtatást is támogat; a magyar kiadás itt jelenleg csak Windows x64 és Linux amd64 csomagokat biztosít.
+## 🇬🇧 About this Hungarian edition
 
-![Bemutató szerkesztése az eredeti DeckCraft felületén](docs/images/editor.png)
+This repository contains an unofficial, independent Hungarian edition of the original DeckCraft application for Windows and Linux.
 
-*Bemutató szerkesztése az eredeti DeckCraft felületén.*
+This is a one-time, independent localization project aimed at making the application more accessible and convenient for Hungarian-speaking users.
 
-![Alakzat formázása](docs/images/shape-format.png)
+I am not affiliated with or endorsed by the original developers. Regular updates, ongoing maintenance and technical support are not guaranteed.
 
-*Alakzat formázása.*
+All original credits, copyrights and applicable licenses are retained and respected.
 
-További eredeti képernyőképek: [Diarendező és átmenetek](docs/images/slide-sorter.png) · [Színátmenetes kitöltés formázása](docs/images/format-pane.png).
+Hungarian edition downloads: [Releases](https://github.com/Andras2/DeckCraft-HU/releases). Original project: [storytold/deckcraft](https://github.com/storytold/deckcraft).
 
-*A fenti képek az eredeti forráskód dokumentációjából származnak. Nem a magyar felület tesztképei.*
+Many thanks to the original developers and community translators for their valuable work.
 
-## A magyar kiadás újdonságai
+The original project's README is preserved below. Its download and update instructions describe the upstream project and may not apply to this Hungarian edition.
 
-- A központi magyar nyelvi katalógus megtartása, a hiányzó fordítások és a kódban maradt feliratok kiegészítése.
-- Magyar dokumentumnyelv (`hu-HU`), magyar dátummezők, centiméteres méretezés.
-- Times New Roman alapértelmezett témabetűtípus az új bemutatókhoz, 12 pontos alapértelmezett méret az új szövegdobozokhoz. A címsorok és a diaminták saját méretezését ez nem írja felül.
-- Magyar helyesírás-ellenőrzés megfelelő Hunspell-szótárral; gépelés közben alapértelmezetten kikapcsolva a teljesítmény és a válaszkészség érdekében. Kézi ellenőrzés használható.
-- Magyar mentési és bezárási kérdések, új bemutatók magyar neve, valamint a helyesírás-ellenőrzéssel összefüggő javítások.
+---
 
-Az új dokumentumok alapértékei nem módosítják automatikusan a már meglévő PPTX-fájlok saját témáját, betűtípusait és beállításait.
+<p align="center">
+  <a href="https://getartcraft.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artcraft-logo-white.svg">
+      <img alt="ArtCraft" src="docs/brand/artcraft-logo.svg" width="200">
+    </picture>
+  </a>
+</p>
 
-## Funkciók és fájlformátumok
+<p align="center">
+  <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.deckcraft.png" width="128" height="128" alt="DeckCraft icon: a presentation screen with a bar chart on an orange tile">
+</p>
 
-Az alábbiak az eredeti alkalmazás dokumentált képességei. A magyarítás nem jelent új motorimplementációt és nem garantálja valamennyi funkció teljes kompatibilitását.
+<h1 align="center">DeckCraft</h1>
 
-| Terület | Funkciók |
-|---|---|
-| Diák | Diaminták, 11 elrendezés, helyőrzők, 8 eredeti téma, szakaszok, jegyzetek, megjegyzések, egyéni diaméret |
-| Rajzolás | Több mint 150 alakzat, összekötők, szabadkézi rajz, görbék, alakzatok egyesítése és kivonása |
-| Formázás | Színátmenetek, kép- és mintakitöltések, körvonal, árnyék, ragyogás, lágy szélek, tükröződés |
-| Szöveg | Betű- és bekezdésformázás, felsorolások, számozás, hasábok, automatikus méretezés, függőleges szöveg, mezők, hivatkozások |
-| Tartalom | Képek vágása és korrekciója, táblázatok, diagramok, alapszintű SmartArt, hang és videó |
-| Bemutatás | Diaátmenetek (Morph is), megjelenési, kiemelési, eltűnési és mozgásvonal-animációk, előadói nézet, időzítéspróba, toll |
-| Mentés | Automatikus helyreállítás; fájlok megnyitása, mentése, exportálása |
+<p align="center">
+  <b>Presentations and slide shows; an open-source, modern presentation and slide designer, built in pure Rust.</b>
+</p>
 
-### Fájlformátumok
+<p align="center">
+  Build decks with themes, layouts, shapes, pictures, tables, charts, transitions and animations,
+  open and save .pptx presentation files, open PowerPoint 97–2003 .ppt/.pot/.pps files (import only), and present them full
+  screen. Native on macOS, Windows, Linux
+  and FreeBSD, and in the browser. Every button is also a command that the CLI and AI agents
+  (through MCP) can drive.
+</p>
 
-- **PPTX:** megnyitás és mentés.
-- **PPT, POT, PPS (PowerPoint 97–2003):** megnyitás importálással; az eredeti régi formátumba nem ment vissza.
-- **PDF:** diák, jegyzetoldalak és emlékeztetők exportálása, kijelölhető szöveggel.
-- **PNG, JPEG, animált GIF:** képes exportálás; vázlatok exportálása is elérhető.
+<p align="center">
+  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-f26b1d?style=flat-square">
+  <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square">
+  <img alt="Written in Rust" src="https://img.shields.io/badge/written%20in-Rust-b7410e?style=flat-square">
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20BSD%20%C2%B7%20Web-555?style=flat-square">
+  <br>
+  <a href="https://sonarcloud.io/project/overview?id=storytold_deckcraft"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
+  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/coderabbit/prs/github/storytold/deckcraft?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit"></a>
+</p>
 
-A hang- és videókezelés az eredeti alkalmazás támogatott formátumaira épül (többek között MP3, AAC, WAV, FLAC, H.264, HEVC, VP9, AV1). A médiafájlok és összetett animációk valós lejátszását a célgépen ellenőrizzük.
+<p align="center">
+  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+</p>
 
-## Letöltés és telepítés
+<p align="center">
+  <a href="https://getartcraft.com/apps/deckcraft"><b>DeckCraft on getartcraft.com</b></a> ·
+  <a href="https://getartcraft.com/">ArtCraft</a> ·
+  <a href="https://getartcraft.com/apps">All Crafting Apps</a>
+</p>
 
-A magyar telepítőket kizárólag a [DeckCraft HU Releases](https://github.com/Andras2/DeckCraft-HU/releases) oldalról töltsük le. Privát tároló esetén GitHub-bejelentkezés és hozzáférési jogosultság szükséges. A `0.x` kiadások előzetes kiadások lehetnek; nem feltétlenül jelennek meg a GitHub „Latest” jelölésével. Mindig ellenőrizzük a megfelelő `hu-v*` címkét és a letölthető fájlokat.
+> [!NOTE]
+> **ArtCraft is a community of artists from all walks of life.** Painters, photographers,
+> filmmakers, illustrators, designers, animators, hobbyists, and people who picked up a pencil
+> last week. If you make things, you're one of us. **[Come say hi on Discord](https://discord.gg/artcraft).**
 
-| Rendszer | Formátum | Használat |
-|---|---|---|
-| Windows x64 | `.msi` | Rendszerre telepíthető csomag |
-| Windows x64 | `.zip` | Kicsomagolható, hordozható változat |
-| Linux amd64 (x86_64) | `.deb` | Natív Debian/Ubuntu/Lubuntu telepítés |
-| Linux amd64 (x86_64) | `.tar.gz` | Kicsomagolható Linux-változat |
+<p align="center">
+  <img alt="DeckCraft editing a slide: ribbon, slide thumbnails with sections, a process diagram on the canvas, notes and status bar" src="docs/images/editor.png" width="900">
+</p>
 
-A csomagok csak a sikeres fordítás után jelennek meg. A fájlnév tartalmazhat HU címkét, eredeti verziót vagy forráscommit-azonosítót is. A Windows MSI nincs digitálisan aláírva; a Windows biztonsági figyelmeztetést jeleníthet meg. A telepítés előtt ellenőrizzük a forrást és az ellenőrzőösszeget.
+<p align="center">
+  <a href="#what-works-today">What works</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#agents-cli-and-mcp">Agents, CLI and MCP</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#downloads">Downloads</a> ·
+  <a href="#the-crafting-apps">The Crafting Apps</a> ·
+  <a href="#license-and-credits">License</a>
+</p>
 
-### Windows
+## What works today
 
-Töltsük le az MSI-t, majd indítsuk a Windows telepítőt. Korlátozott intézményi fiók helyett rendszergazda végezze a telepítést. A ZIP-változatnál csomagoljuk ki az összes fájlt egy külön könyvtárba, és onnan indítsuk az alkalmazást.
+DeckCraft is in alpha, heading for beta (see the [roadmap](ROADMAP.md)).
+Today it can:
 
-### Lubuntu, Ubuntu, Debian
+- **Make decks**: slide masters and eleven layouts with placeholders that inherit position and
+  formatting, eight original themes with colour and font schemes, sections, notes, comments,
+  headers and footers, custom slide sizes.
+- **Draw**: 150+ preset shapes with adjust handles, connectors that stay glued to shapes, freeform,
+  curve and scribble tools, merge shapes (union, combine, fragment, intersect, subtract), gradient,
+  picture and pattern fills, outlines with dashes and arrowheads, shadows, glow, soft edges and
+  reflections.
+- **Write**: in-place text editing with full font and paragraph formatting, bullets and numbering,
+  columns, autofit, vertical text, fields and hyperlinks.
+- **Add content**: pictures with crop and corrections, tables with styles, charts, SmartArt basics,
+  audio and video (MP3, AAC, FLAC, ALAC, Ogg, Opus, WAV, AIFF; H.264, HEVC, VP9, AV1).
+- **Present**: transitions (including Morph), entrance/emphasis/exit and motion-path animations,
+  by-paragraph builds, full-screen slide show, presenter view, pen, rehearse timings, media playback.
+- **Exchange files**: open and save .pptx presentations, open PowerPoint 97–2003 .ppt/.pot/.pps files (import only: Save asks for a new name), export PDF (slides, notes pages, handouts
+  with selectable text), PNG/JPEG, an animated GIF of the deck and outlines. Unsaved work is kept by AutoRecover.
+- **Automate**: 200+ commands with undo, all scriptable from the CLI, a JSON control channel and an
+  MCP server for AI agents.
 
-Töltsük le a DEB-fájlt, majd a letöltés helyén rendszergazdai jogosultsággal telepítsük:
+<table>
+  <tr>
+    <td width="50%"><img alt="A selected shape with the Shape Format tab" src="docs/images/shape-format.png"><br><sub>Shape Format contextual tab and selection handles</sub></td>
+    <td width="50%"><img alt="The Format Shape pane editing a gradient fill" src="docs/images/format-pane.png"><br><sub>Format Shape pane: gradient type, direction and stops</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img alt="Slide Sorter view with transitions under each slide" src="docs/images/slide-sorter.png"><br><sub>Slide Sorter with each slide's transition</sub></td>
+    <td width="50%"><img alt="DeckCraft in dark mode showing a chart slide" src="docs/images/dark-mode.png"><br><sub>Dark mode, with a native chart</sub></td>
+  </tr>
+</table>
 
-```bash
-sudo apt install ./LETOLTOTT_CSOMAG.deb
-```
+<p align="center">
+  <img alt="All eight slides of the Northern Lights sample deck" src="docs/images/sample-deck.png" width="900"><br>
+  <sub>The built-in sample deck, rendered by <code>deckcraft-cli render --sample --all</code></sub>
+</p>
 
-A `LETOLTOTT_CSOMAG.deb` helyére a tényleges fájlnév kerül. A csomag a normál rendszeralkalmazások közé kerül, így a tanári profilból is elindítható. A tanári fióknak nem kell terminál- vagy telepítési jogosultság. A csomagok a kiadási workflow Ubuntu 22.04-es környezetében készülnek; a pontos disztribúció- és függőségi kompatibilitást a célgépen ellenőrizni kell.
+## Getting started
 
-### Magyar helyesírás és betűkészletek Lubuntun
+PDF export uses the shared `craft-pdf` writer with import features disabled. See
+[`crates/pdf/README.md`](crates/pdf/README.md) for the dependency and validation requirements.
 
-```bash
-sudo apt install hunspell-hu
-```
-
-A DeckCraft saját szótárkezelést használ; szükség esetén a magyar `hu_HU.aff` és `hu_HU.dic` szótárfájlokat a program által használt szótármappába kell helyezni. A telepített csomag önmagában nem igazolja, hogy a program megtalálta a szótárat. Windowson a felhasználói szótármappa `%APPDATA%\DeckCraft\Dictionaries`.
-
-A Times New Roman betűkészletet a rendszernek jogszerűen kell biztosítania; a magyar kiadás nem terjeszt Microsoft-betűkészleteket.
-
-### Ellenőrzőösszegek
-
-A kiadáshoz tartozó platformonkénti `SHA256SUMS-*.txt` fájlok segítségével ellenőrizhetők a csomagok. Az összes hivatkozott fájlt ugyanabba a mappába töltsük le; Linuxon például:
-
-```bash
-sha256sum -c SHA256SUMS-linux.txt
-```
-
-Windowson a fájl SHA-256 értéke a PowerShell `Get-FileHash -Algorithm SHA256` parancsával ellenőrizhető. Az összeget az adott kiadás ellenőrzőlistájában szereplő értékkel hasonlítsuk össze. Az ellenőrzőösszeg nem helyettesíti a megbízható letöltési forrást vagy a digitális aláírást.
-
-## Frissítés és intézményi telepítés
-
-- A HU build az eredeti alkalmazás önfrissítőjét nem használja. Új verzióhoz erről a tárolóról töltsük le a megfelelő csomagot.
-- A natív DEB és MSI az eredeti alkalmazás telepítési azonosítóit használja. Nem párhuzamos telepítésre készült; az eredeti csomag vagy az ArtCraft Launcher frissítése felülírhatja, illetve másik példányt indíthat.
-- Az ArtCraft Launcher által korábban telepített Flatpak-változatok felhasználónként is települhetnek. Minden érintett profilban ellenőrizzük és távolítsuk el a régi változatot, különben a menüből akár az angol eredeti indulhat el.
-- A telepítést és frissítést az IT-rendszergazda végezze. A felhasználók dokumentumait és beállításait meg kell őrizni; eltávolítás előtt a helyreállítási adatokról is készítsünk mentést.
-- A már elmentett felhasználói nyelvi beállítás felülírhatja az alapértelmezést. Ha a program nem magyarul indul, ellenőrizzük a nyelvválasztót és a tényleges indított példányt.
-
-Linuxos ellenőrzési példák rendszergazdáknak:
-
-```bash
-dpkg -l | grep -i deckcraft
-flatpak list --system --app
-sudo -H -u Tanar flatpak list --user --app
-```
-
-A `Tanar` a példában szereplő fióknév; a tényleges felhasználónév kis- és nagybetűre érzékeny. A Flatpak parancsok csak akkor alkalmazhatók, ha a Flatpak telepítve van. A natív csomag ellenőrzése és az esetleges régi Flatpak eltávolítása külön művelet.
-
-## Fejlesztőknek és karbantartóknak
-
-A kiadás rögzített `craft-i18n` és `craft-fonts` revíziókat használ. A pontos azonosítók a tároló revíziófájljaiban és a kiadási munkafolyamatban találhatók. A `DECKCRAFT_HU_DISTRIBUTION=1` fordítási változó jelöli a magyar kiadást.
-
-Az eredeti projekt parancssori megjelenítője például az összes beépített mintadiát kirajzolhatja:
-
-```bash
+```sh
+git clone https://github.com/storytold/deckcraft
+cd deckcraft
 cargo run --release -p deckcraft-cli -- render --sample --all --scale 1 out/
 ```
 
-Linuxos forrásfordításhoz az ALSA fejlesztői fejlécei is szükségesek (`libasound2-dev` Debian/Ubuntu alatt). A PDF-export a közös `craft-pdf` könyvtárra épül. A CLI, JSON vezérlőcsatorna és MCP a fejlesztői automatizálást szolgálja; a normál használathoz nem szükségesek.
+On Linux, the build also needs the ALSA headers for slide-show sound: `alsa-lib-devel` on Fedora,
+`libasound2-dev` on Debian and Ubuntu, `alsa-lib` on Arch. Without them it stops at `alsa-sys`.
 
-Naplók: Linuxon `~/.config/deckcraft/logs/`, Windowson `%APPDATA%\DeckCraft\logs\`.
+Fonts come from [craft-fonts](https://github.com/storytold/craft-fonts): clone it next to this repo
+(`../craft-fonts`) and local builds pick it up automatically; without it DeckCraft uses your system
+fonts.
 
-### Automatikus GitHub-kiadások
+Each [GitHub release](https://github.com/storytold/deckcraft/releases) has ready-made builds, on Linux as
+an AppImage, a `.deb`, an `.rpm` and a tarball. On Gentoo, the community [::snakebyte
+overlay](https://github.com/switch87/snakebyte-overlay) packages the Linux release as
+`app-office/deckcraft-bin` (not maintained by the DeckCraft team):
 
-A `.github/workflows/hu-build.yml` munkafolyamat a `hu-v*` címkékhez készíti a magyar kiadásokat. A Windows és Linux fordítása külön fut, platformonként legfeljebb 240 percig. A sikeres csomagokhoz forráscommit-azonosító és SHA-256 ellenőrzőösszegek készülnek. A publikáló feladat a sikeres platform csomagjait tölti a Releases oldalra; az egyik platform hibája esetén előfordulhat részleges kiadás.
+```sh
+eselect repository add snakebyte git https://github.com/switch87/snakebyte-overlay.git
+emaint sync -r snakebyte
+echo 'app-office/deckcraft-bin ~amd64' >> /etc/portage/package.accept_keywords/deckcraft
+emerge --ask app-office/deckcraft-bin
+```
 
-A Rust regressziós tesztek a kiadási workflow-ban szándékosan nem futnak; a csomagolás és a fájlok ellenőrzése továbbra is része a folyamatnak. A sikeres build nem azonos a teljes működési és kompatibilitási teszttel.
+### Logs
 
-Új bináris kiadás esetén először a forrásmódosításokat commitoljuk és a `main` ágra feltöltjük, majd az ehhez a commithoz tartozó új `hu-v*` címkét töltjük fel. Kézi kiadási futtatásnál is a megfelelő címkét válasszuk. A kizárólag README-t érintő módosításokhoz nincs szükség új címkére vagy újrafordításra.
+The desktop app writes its `log` records to standard error and to `logs/deckcraft.log` in the
+settings directory, beside `ui.json` and `prefs.json` (Linux `~/.config/deckcraft/logs/`, or
+`$XDG_CONFIG_HOME/deckcraft/logs/`; macOS `~/Library/Application Support/DeckCraft/logs/`; Windows
+`%APPDATA%\DeckCraft\logs\`). A start from a desktop menu or the Dock has no terminal, so this file
+is what to attach to a bug report: the crash guard's panic report, a failed crash-recovery save,
+Parts skipped on import and audio output problems land there. Each launch moves the
+previous log to `deckcraft.1.log` (and that one to `deckcraft.2.log`), so the log of a run that
+crashed survives the next start. The file stops growing at 16 MiB. `--version` writes no file.
 
-### További dokumentáció
+| Variable | Effect |
+|---|---|
+| `RUST_LOG` | Log levels for standard error and the log file. Default: `info` for DeckCraft's own crates, `warn` for everything else. env_logger-style directives replace that, e.g. `RUST_LOG=debug`, `RUST_LOG=warn,deckcraft_pptx=trace` or `RUST_LOG=info,wgpu_core=warn`; a directive ending in `*` covers every target starting with it (`deckcraft*=debug`). |
 
-- [Fejlesztési ütemterv](ROADMAP.md)
-- [Ismert hiányosságok](docs/gaps.md)
-- [Funkciók lefedettsége](docs/target-app-parity.md)
-- [Funkciólista](docs/parity-checklist.md)
-- [PDF-export és fejlesztői követelmények](crates/pdf/README.md)
-- [MCP](docs/mcp.md)
-- [Lokalizációs lefedettség](docs/localization-parity.md)
-- [Az eredeti teljes angol README](https://github.com/storytold/deckcraft#readme)
+The logger is `apps/deckcraft/src/logging.rs`; the realtime audio callback does not log. The web
+app logs to the browser console instead.
 
-## Fejlesztési állapot és korlátok
+## Agents, CLI and MCP
 
-Az eredeti DeckCraft alfa állapotú. A funkciókatalógusban szereplő támogatás nem jelent teljes PowerPoint-kompatibilitást. Összetett SmartArt-elemek, diaminták, beágyazott médiák, animációk és régi fájlok esetén a megjelenést és mentést külön ellenőrizzük. A magyarítás nem változtatja meg a PPTX formátum szabványát.
+Every action in DeckCraft is a command with a stable id, so people, scripts and AI agents use the
+same verbs:
 
-Az intézményi használat előtt ajánlott a valós oktatási dokumentumokon, a használt betűkészletekkel, Windows és Lubuntu alatt is ellenőrizni a megnyitást, szerkesztést, mentést és nyomtatást. A fontos állományokról készítsünk biztonsági másolatot.
+```sh
+deckcraft-cli commands format.          # list commands
+deckcraft-cli run --sample --cmd 'slide.new={"layout":"titleOnly","title":"Hello"}' --save hello.deckcraft
+deckcraft-cli mcp                       # MCP server over stdio (headless)
+deckcraft-cli mcp --connect 7990 --control-token-file PATH   # drive the running app with its token file
+deckcraft-cli mcp --automation-read-root DIR --automation-write-root DIR   # confine the headless agent to folders
+```
 
-## A magyar irodai csomag
+## Roadmap
 
-| Alkalmazás | Feladat | Tároló |
+DeckCraft is in **alpha**. It covers **84% of the features tracked in [`docs/target-app-parity.md`](docs/target-app-parity.md) by breadth** (92% of the core
+ones, measured) and is about **55% ready for real work across all tracked capabilities** (estimated).
+See [ROADMAP.md](ROADMAP.md) for the stage, numbers by dimension and what's next,
+[docs/target-app-parity.md](docs/target-app-parity.md) for the full assessment,
+[docs/gaps.md](docs/gaps.md) for every known shortfall and
+[docs/parity-checklist.md](docs/parity-checklist.md) for the feature-by-feature checklist.
+
+## Nightly builds (not released yet)
+
+DeckCraft has a separate **DeckCraft Nightly** channel for Launcher-managed nightly builds beside
+the stable app: its own application ID, package identity, data folder, taskbar entry and window
+class, so it never reads or writes stable DeckCraft's settings, recovery autosaves, logs, user
+dictionary or single window state. The Nightly app is started only by ArtCraft Launcher
+(`--launch-profile nightly-v1 --profile-root <dir> -- <files>`); the profile root is validated and
+fenced against every stable data and install folder, so a Nightly window cannot fall back to
+stable state. Nightly is managed by the Launcher and does not self-update.
+
+On Linux, the plain nightly `.tar.gz` starts through the canonical shared launcher template
+(`packaging/linux/nightly-launch.sh`, rendered from `craft-common-actions`'s
+`scripts/nightly-launcher.sh.in`): `deckcraft` starts `deckcraft-bin` beside it on the nightly-v1
+profile under the Nightly package identity. The distro formats keep their own launcher
+(`packaging/linux/nightly-package-launch.sh`) and their own profile folder; the AppImage, the deb/rpm
+package, the Flatpak and the Arch handoff all pass `--launch-profile nightly-v1 --profile-root <dir>
+-- <files>` to the GUI, so an unpacked or distro-installed copy is isolated without the Launcher.
+
+The channel's packaging lives in `packaging/nightly-common.sh`, `packaging/{linux,macos,windows}/nightly*`
+and `.github/workflows/nightly*.yml`. The producer and signer workflows are registered and can be
+dispatched by the reviewed release managers only; there is no schedule or automatic dispatch yet.
+Read [`docs/nightly-release-preparation.md`](docs/nightly-release-preparation.md) before the first
+supervised run. The channel is compiled with `DECKCRAFT_BUILD_CHANNEL=nightly-v1`, which also
+selects the deeper-background icons recorded in
+[`assets/app-icon/nightly-provenance.json`](assets/app-icon/nightly-provenance.json).
+
+## Downloads
+
+**Download DeckCraft** from GitHub: the [latest release](https://github.com/storytold/deckcraft/releases/latest) has every build listed below, and [all releases](https://github.com/storytold/deckcraft/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
+
+### Windows
+
+| Build | Installer | Portable |
 |---|---|---|
-| WordCraft HU | Szövegszerkesztés | [WordCraft-HU](https://github.com/Andras2/WordCraft-HU) |
-| GridCraft HU | Táblázatkezelés | [GridCraft-HU](https://github.com/Andras2/GridCraft-HU) |
-| DeckCraft HU | Bemutatókészítés | [DeckCraft-HU](https://github.com/Andras2/DeckCraft-HU) |
-| PdfCraft HU | PDF-kezelés és -szerkesztés | [PdfCraft-HU](https://github.com/Andras2/PdfCraft-HU) |
+| x64 (64-bit Intel/AMD) | `deckcraft-<ver>-windows-x64.msi` | `deckcraft-<ver>-windows-x64-portable.zip` |
+| arm64 (Snapdragon and other ARM PCs) | `deckcraft-<ver>-windows-arm64.msi` | `deckcraft-<ver>-windows-arm64-portable.zip` |
+| x86 (32-bit) | `deckcraft-<ver>-windows-x86.msi` | `deckcraft-<ver>-windows-x86-portable.zip` |
 
-A négy alkalmazás külön telepíthető, nem igényli az ArtCraft Launchert. A magyar kiadások állapota és verziója tárolónként eltérhet.
+Installers and executables are code-signed.
 
-## Licenc és közreműködők
+**If the app doesn't open on Windows:** the desktop app initializes only DirectX 12 by default.
+Letting wgpu also create an OpenGL instance can crash some graphics drivers (AMD's
+`atio6axx.dll`) before the window appears, so the app would flash in Task Manager and quit.
+`WGPU_BACKEND` overrides the default for troubleshooting (for example `dx12` or `vulkan`). In
+PowerShell, from the folder containing the executable:
 
-Az eredeti DeckCraft kettős licenc alatt érhető el: [MIT](LICENSE-MIT) vagy [Apache-2.0](LICENSE-APACHE). Copyright (c) 2026 ArtCraft Team és a DeckCraft közreműködői. A kötelező szerzői és licenctájékoztatók a [NOTICE](NOTICE) fájlban találhatók; az egyes eszközök, képek és betűkészletek saját licencét a [jóváírások](ATTRIBUTION.md) ismertetik.
+```powershell
+$env:WGPU_BACKEND = "vulkan"
+& .\deckcraft.exe
+Remove-Item Env:WGPU_BACKEND                     # restore the default for later launches
+```
 
-A magyar kezelőfelület kiindulópontja a [craft-i18n](https://github.com/storytold/craft-i18n) magyar katalógusa, köztük a [#737-es hozzájárulás](https://github.com/storytold/craft-i18n/pull/737) (RolcsialStudio), valamint a közös magyar katalógus. A további kiegészítések AI-segített módosítások. A katalógus eredeti jóváírásai és licencei a `crates/ui-egui/i18n-hu/` könyvtárban találhatók.
+An explicit `gl` override can bring the driver crash back on affected systems. The macOS, Linux
+and web backend defaults are unchanged.
 
-A magyar kiadás karbantartói tárolója: [Andras2/DeckCraft-HU](https://github.com/Andras2/DeckCraft-HU). Az eredeti fejlesztők és fordítók munkáját ez a kiadás nem sajátítja ki. Az ArtCraft márkanév és logók külön védjegyfeltételek alá tartoznak; a [márkalicenc](docs/brand/LICENSE-brand.txt) nem engedélyezi a módosított változatok számára az eredeti logók használatát. Ez a README ezért nem jelenít meg ArtCraft-márkalogót.
+DirectX 12 shaders are compiled with FXC, which is part of Windows, so no `dxcompiler.dll` or
+`dxil.dll` is needed ("Parent device is lost" at start, #153). `$env:WGPU_DX12_COMPILER = "dxc"`
+(or `"auto"`) selects wgpu's DXC handling again for troubleshooting.
 
-A magyar főoldal az eredeti forrásdokumentáció alapján készült, a felhasználói funkciókat magyarul összefoglalva. A részletes, eredeti fejlesztői dokumentáció és az egyéb platformok útmutatói továbbra is az [upstream projektben](https://github.com/storytold/deckcraft) olvashatók.
+### macOS
+
+| Build | File | Notes |
+|---|---|---|
+| App, universal (Apple silicon + Intel) | `deckcraft-<ver>-macos-universal.dmg` | Signed and notarized; `DeckCraft.app/Contents/MacOS/deckcraft-cli` is the command-line tool |
+| Command-line tool, universal | `deckcraft-cli-<ver>-macos-universal.zip` | Signed and notarized |
+
+### Linux
+
+| Format | x86_64 | aarch64 (ARM64) | Notes |
+|---|---|---|---|
+| AppImage | `deckcraft-<ver>-linux-x86_64.AppImage` | `deckcraft-<ver>-linux-aarch64.AppImage` | Runs anywhere; updates itself with [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (`.zsync` files) |
+| Flatpak | `deckcraft-<ver>-linux-x86_64.flatpak` | `deckcraft-<ver>-linux-aarch64.flatpak` | Sandboxed; `flatpak install --user <file>` |
+| Debian/Ubuntu | `deckcraft-<ver>-linux-x86_64.deb` | `deckcraft-<ver>-linux-aarch64.deb` | |
+| Fedora/RHEL/openSUSE | `deckcraft-<ver>-linux-x86_64.rpm` | `deckcraft-<ver>-linux-aarch64.rpm` | |
+| Tarball | `deckcraft-<ver>-linux-x86_64.tar.gz` | `deckcraft-<ver>-linux-aarch64.tar.gz` | Unpack anywhere |
+
+RISC-V 64 (riscv64): `deckcraft-<ver>-linux-riscv64.tar.gz`, a tarball only (cross-compiled; needs glibc 2.39+, e.g. Ubuntu 24.04+).
+
+**Runtime libraries.** The window-system, GPU and file-dialog libraries DeckCraft needs are opened
+when the app starts (`dlopen` through `x11-dl`, `xkbcommon-dl`, `ash`, `glutin` and `rfd`) instead
+of being linked in, so `ldd` shows none of them: an install that satisfies the linked dependencies
+can still fail at start-up with a loader error and no hint of what to install. Only
+`libasound.so.2` (slide-show sound) is a hard link-time dependency, and only of the `deckcraft`
+GUI — `deckcraft-cli` uses neither sound nor a display. The `.deb` and `.rpm` declare the set in
+`packaging/linux/nfpm.yaml`; a tarball install or a musl system has to provide it itself:
+
+```sh
+apk add libx11 libxcursor libxrandr libxi libxkbcommon xkeyboard-config \
+        wayland-libs-client alsa-lib \
+        vulkan-loader mesa-vulkan-swrast \
+        mesa-gl mesa-egl mesa-dri-gallium \
+        xdg-desktop-portal
+```
+
+Alpine Linux `v3.22` names above; Void's musl variant uses the same `/lib/ld-musl-x86_64.so.1`
+loader and the same libraries as `libX11 libXcursor libXrandr libXi libxkbcommon xkeyboard-config
+wayland alsa-lib vulkan-loader mesa xdg-desktop-portal`. There is no musl build among the release
+artifacts yet — this is what a build from source on musl needs at run time, and what a future musl
+artifact will need (#954).
+
+- `mesa-vulkan-swrast` is the software Vulkan driver: it runs anywhere, VMs and containers
+  included. On a real GPU install your vendor's driver instead (`mesa-vulkan-intel`,
+  `mesa-vulkan-ati`, `mesa-vulkan-nouveau`, …).
+- Without Vulkan the app falls back to CPU rendering through Mesa's GL drivers. It works, but
+  slowly — a driver limit, not a DeckCraft bug.
+- `xdg-desktop-portal` (with `xdg-desktop-portal-gtk` or `-kde`; `-wlr` has no file chooser, so
+  on wlroots compositors install `zenity`) is what the Open and Save dialogs talk to; `xkeyboard-config` holds the XKB keyboard data `libxkbcommon` reads.
+- fontconfig and freetype are not needed: DeckCraft reads `/usr/share/fonts` itself and embeds its
+  presentation fonts.
+
+Building from source on musl also needs `build-base pkgconf alsa-lib-dev` (`alsa-lib-dev` is the
+ALSA headers).
+
+### FreeBSD
+
+Prebuilt FreeBSD archives require FreeBSD 15.1 or later. They are built against
+FreeBSD 15.1-STABLE; older FreeBSD releases are not supported by these binaries.
+
+| Build | File |
+|---|---|
+| x86_64 | `deckcraft-<ver>-freebsd-x86_64.tar.gz` |
+| aarch64 (ARM64) | `deckcraft-<ver>-freebsd-aarch64.tar.gz` |
+
+### Web (WebAssembly)
+
+| Build | File | Notes |
+|---|---|---|
+| Static site | `deckcraft-web-<ver>.zip` | Runs in a modern browser; host it on any static server |
+
+## The Crafting Apps
+
+DeckCraft is one of the **Crafting Apps**: free, open-source creative tools from the
+[ArtCraft](https://getartcraft.com/) team, each written from scratch in Rust and each able to
+stand on its own.
+
+| | App | What it's for | Code | Learn more |
+|:-:|---|---|---|---|
+| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Image editing: layers, masks, type and real PSD files | [GitHub](https://github.com/storytold/photocraft) | [Website](https://getartcraft.com/apps/photocraft) |
+| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Vector illustration | [GitHub](https://github.com/storytold/vectorcraft) | [Website](https://getartcraft.com/apps/vectorcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Video editing, color and sound | [GitHub](https://github.com/storytold/filmcraft) | [Website](https://getartcraft.com/apps/filmcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Photo library and raw development | [GitHub](https://github.com/storytold/lightcraft) | [Website](https://getartcraft.com/apps/lightcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Reading, organizing and protecting PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Website](https://getartcraft.com/apps/pdfcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | Motion graphics and visual effects | [GitHub](https://github.com/storytold/effectcraft) | [Website](https://getartcraft.com/apps/effectcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | Page layout and publishing | [GitHub](https://github.com/storytold/designcraft) | [Website](https://getartcraft.com/apps/designcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | Interface design and prototyping | [GitHub](https://github.com/storytold/figcraft) | [Website](https://getartcraft.com/apps/figcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/wordcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png" alt="" width="32" height="32"> | **WordCraft** | Word processing and documents | [GitHub](https://github.com/storytold/wordcraft) | [Website](https://getartcraft.com/apps/wordcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/soundcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.soundcraft.png" alt="" width="32" height="32"> | **SoundCraft** | Audio recording and editing | [GitHub](https://github.com/storytold/soundcraft) | [Website](https://getartcraft.com/apps/soundcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/deckcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.deckcraft.png" alt="" width="32" height="32"> | **DeckCraft** | Presentations and slide decks | [GitHub](https://github.com/storytold/deckcraft) | [Website](https://getartcraft.com/apps/deckcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/cadcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.cadcraft.png" alt="" width="32" height="32"> | **CADCraft** | Computer-aided design | [GitHub](https://github.com/storytold/cadcraft) | [Website](https://getartcraft.com/apps/cadcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/gridcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.gridcraft.png" alt="" width="32" height="32"> | **GridCraft** | Spreadsheets and data | [GitHub](https://github.com/storytold/gridcraft) | [Website](https://getartcraft.com/apps/gridcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/texturecraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.texturecraft.png" alt="" width="32" height="32"> | **TextureCraft** | 3D texture painting | [GitHub](https://github.com/storytold/texturecraft) | [Website](https://getartcraft.com/apps/texturecraft) |
+| <img src="https://raw.githubusercontent.com/storytold/craft-anything/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.craft-anything.png" alt="" width="32" height="32"> | **Craft Anything** | See how any software works, then build your own | [GitHub](https://github.com/storytold/craft-anything) | [Website](https://getartcraft.com/apps/craft-anything) |
+| <img src="https://raw.githubusercontent.com/tangency-labs/solidcraft/main/assets/icons/app/linux/exports/hicolor/64x64/apps/io.tangencylabs.solidcraft.png" alt="" width="32" height="32"> | **SolidCraft** | Parametric 3D CAD by Tangency Labs (community app) | [GitHub](https://github.com/tangency-labs/solidcraft) | |
+| <img src="https://raw.githubusercontent.com/storytold/anicraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.anicraft.png" alt="" width="32" height="32"> | **AniCraft** | 2D vector animation | [GitHub: AniCraft](https://github.com/storytold/anicraft) | [Website](https://getartcraft.com/apps/anicraft) |
+|  | **ArtCraft** | AI-assisted image and video creation | [GitHub: ArtCraft](https://github.com/storytold/artcraft) | [Website](https://getartcraft.com/) |
+| <img src="https://raw.githubusercontent.com/storytold/craft-launcher/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.artcraft-launcher.png" alt="" width="32" height="32"> | **ArtCraft Launcher** | Discover and install Craft apps | [GitHub: ArtCraft Launcher](https://github.com/storytold/craft-launcher) | [Releases](https://github.com/storytold/craft-launcher/releases) |
+| <img src="https://raw.githubusercontent.com/storytold/fontcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.fontcraft.png" alt="" width="32" height="32"> | **FontCraft** | Browse, compare and manage fonts | [GitHub: FontCraft](https://github.com/storytold/fontcraft) |  |
+| <img src="https://raw.githubusercontent.com/storytold/loopcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.loopcraft.png" alt="" width="32" height="32"> | **LoopCraft** | Beats, patterns and songs | [GitHub: LoopCraft](https://github.com/storytold/loopcraft) |  |
+| <img src="https://raw.githubusercontent.com/storytold/materialcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.materialcraft.png" alt="" width="32" height="32"> | **MaterialCraft** | Procedural materials | [GitHub: MaterialCraft](https://github.com/storytold/materialcraft) | [Website](https://getartcraft.com/apps/materialcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/stencilcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.stencilcraft.png" alt="" width="32" height="32"> | **StencilCraft** | Stencil design and cutting preparation | [GitHub: StencilCraft](https://github.com/storytold/stencilcraft) |  |
+
+And [**ArtCraft**](https://getartcraft.com/) itself, our AI image and video studio for artists who want real control.
+
+<br>
+
+<p align="center">
+  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+</p>
+
+<h3 align="center">Come make things with us</h3>
+
+<p align="center">
+  Our Discord is where artists of every kind hang out: people who paint, shoot, draw, cut film,
+  set type, and people still figuring out what they like to make. Share what you're working on,
+  ask for help, tell us what's broken, or tell us what you wish these tools could do.
+  Whatever your medium and however long you've been at it, you're welcome here.
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/artcraft"><b>discord.gg/artcraft</b></a> ·
+  <a href="https://getartcraft.com/">getartcraft.com</a> ·
+  <a href="https://getartcraft.com/apps">The Crafting Apps</a> ·
+  <a href="https://getartcraft.com/apps/deckcraft">DeckCraft</a>
+</p>
+
+## License and credits
+
+DeckCraft is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Copyright (c) 2026 ArtCraft Team and the DeckCraft contributors. Required notices are in [NOTICE](NOTICE).
+
+Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
+with its author, source and license in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+DeckCraft's themes, layouts, shape geometry, icons and sample decks are original work, drawn or
+generated in code; no proprietary artwork, fonts, themes or templates are used.
+
+The ArtCraft name, wordmark and logos in [`docs/brand/`](docs/brand/) are trademarks of the
+ArtCraft Team and are not covered by this license. They may be used only unmodified, and only as
+part of this repository and DeckCraft, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
+Forks and modified versions must remove them.
+
+<p align="center">
+  <a href="https://getartcraft.com/"><img alt="ArtCraft" src="docs/brand/artcraft-mark.svg" width="28"></a><br>
+  <sub>Made by the <a href="https://getartcraft.com/">ArtCraft</a> team and community.</sub>
+</p>
